@@ -146,7 +146,6 @@ export default function LandingPage() {
             fontSize: "15px",
             fontWeight: 500,
             letterSpacing: "0.16em",
-            textTransform: "uppercase",
             color: "rgba(90,65,155,0.60)",
             marginBottom: "22px",
             display: "flex",
@@ -155,7 +154,7 @@ export default function LandingPage() {
           }}
         >
 
-          Deep Learning · Computer Vision · NLP  · Agentic AI
+          DEEP LEARNING · COMPUTER VISION · NLP  · AGENTIC AI
         </div>
 
         {/* Title */}

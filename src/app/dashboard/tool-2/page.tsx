@@ -16,22 +16,22 @@ interface FileChunkResponse { filename: string; file_type: string; chunks: Chunk
 
 const CHANGELOG = [
   {
-    version: "v1.1", date: "Mayıs 2025", current: true,
+    version: "v1.1", date: "Mayıs 2026", current: true,
     items: [
       "Doğrudan doküman inputu desteği eklendi.",
       "Chunk çıktısıyla birlikte embedding üretimi sağlandı; çıktı RAG gibi downstream görevlerde hazır kullanılabiliyor.",
     ],
-    meta: { f1: "0.494", threshold: "0.70" },
+    meta: { Context_window: "20", threshold: "0.70" },
   },
   {
-    version: "v1.0", date: "Mayıs 2025", current: false,
+    version: "v1.0", date: "Mayıs 2026", current: false,
     items: [
       "mE5-small üzerine Cross-Sentence Attention mimarisi kuruldu.",
       "Wikipedia TR/EN ve OpenWebText'ten 52.000+ segment ile eğitildi.",
       "ONNX formatına export edilerek production'a deploy edildi.",
       "Sliding window inference ile uzun doküman desteği sağlandı.",
     ],
-    meta: { f1: "0.494", threshold: "0.70" },
+    meta: {  Context_window: "20", threshold: "0.70" },
   },
 ];
 
@@ -250,7 +250,7 @@ export default function SeamPage() {
                 <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "18px", color: "#17142a" }}>{entry.version}</span>
                 <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>{entry.date}</span>
                 {entry.current && <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, padding: "1px 7px", borderRadius: "3px", background: "rgba(60,180,100,0.08)", color: "rgba(40,150,80,0.70)" }}>güncel</span>}
-                <span style={{ marginLeft: "auto", fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>F1 {entry.meta.f1} · threshold {entry.meta.threshold}</span>
+                <span style={{ marginLeft: "auto", fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}> Context_window {entry.meta.Context_window} · threshold {entry.meta.threshold}</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                 {entry.items.map((item, j) => (

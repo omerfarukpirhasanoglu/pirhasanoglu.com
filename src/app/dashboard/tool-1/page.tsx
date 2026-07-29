@@ -36,16 +36,16 @@ const CHANGELOG = [
     meta: { accuracy: "93.85%", epochs: "20", inference: "+LLM gecikmesi" },
   },
   {
-    version: "v1.2", date: "Mart 2025", current: false,
+    version: "v1.2", date: "Mart 2026", current: false,
     items: [
       "ONNX formatına geçildi, boyut %80 azaldı, çıkarım süresi dramatik şekilde kısaldı.",
       "Çok daha detaylı renk/ton analizi ve yapıcı geri dönüşler eklendi.",
       "Train pipeline güncellenerek daha yüksek doğruluk için yeniden eğitildi.",
     ],
-    meta: { accuracy: "93.85%", epochs: "20", inference: "−7500ms" },
+    meta: { accuracy: "93.85%", epochs: "20", inference: "−6000ms" },
   },
   {
-    version: "v1.1", date: "Mart 2025", current: false,
+    version: "v1.1", date: "Mart 2026", current: false,
     items: [
       "Veri seti kaynaklı sınıf yanlılığı sorunu giderildi.",
       "Preprocessing yükü GPU'ya kaydırılarak CPU darboğazı çözüldü.",
@@ -54,7 +54,7 @@ const CHANGELOG = [
     meta: { accuracy: "87.9%", epochs: "20", inference: "−6000ms" },
   },
   {
-    version: "v1.0", date: "Şubat 2025", current: false,
+    version: "v1.0", date: "Şubat 2026", current: false,
     items: [
       "İlk CNN mimarisi kuruldu.",
       "2 fazlı transfer learning pipeline'ı uygulandı.",
