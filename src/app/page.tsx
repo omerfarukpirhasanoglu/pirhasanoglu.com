@@ -143,7 +143,7 @@ export default function LandingPage() {
           className="reveal reveal-1"
           style={{
             fontFamily: "var(--font-body)",
-            fontSize: "15px",
+            fontSize: "17px",
             fontWeight: 500,
             letterSpacing: "0.16em",
             color: "rgba(90,65,155,0.60)",
