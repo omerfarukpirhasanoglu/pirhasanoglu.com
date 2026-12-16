@@ -1,8 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { UploadCloud, AlertCircle, ChevronDown } from "lucide-react";
+import { UploadCloud, ChevronDown } from "lucide-react";
 import { API_CONFIG } from "@/src/config/api";
+import {
+  ToolHeader, Changelog, ErrorNote, TechGrid,
+  label, resultCard, primaryButton,
+} from "@/src/components/ui/ToolParts";
 
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 
@@ -115,34 +119,23 @@ function AgentInterpretation({
   const isCompleted = result.agent_status === "completed";
   const { displayed, done } = useTypewriter(result.final_response ?? "", isCompleted);
 
-  const s: React.CSSProperties = {
-    fontFamily: "var(--font-body)",
-    fontSize: "11px", fontWeight: 500,
-    letterSpacing: "0.14em", textTransform: "uppercase",
-    color: "rgba(23,20,42,0.42)", marginBottom: "10px",
-  };
-
-  const quoteStyle: React.CSSProperties = {
-    fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "15px",
-    color: "rgba(23,20,42,0.55)", lineHeight: 1.80,
-    borderLeft: "1.5px solid rgba(90,65,155,0.25)", paddingLeft: "16px",
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!answer.trim() || isAnswering) return;
     onSubmitAnswer(answer.trim());
   };
 
-  return (
-    <div>
-      <p style={s}>Analiz Yorumu</p>
+  const canSend = !!answer.trim() && !isAnswering;
 
-      <p style={{ ...quoteStyle, marginBottom: isCompleted ? 0 : "16px" }}>
+  return (
+    <div style={{ padding: "clamp(22px, 2.6vw, 32px)", borderRadius: "20px", background: "linear-gradient(135deg, rgba(255,235,222,0.9), rgba(255,232,242,0.9))" }}>
+      <p style={{ ...label, marginBottom: "12px" }}>Analiz Yorumu</p>
+
+      <p className="italic-serif" style={{ fontSize: "clamp(19px, 1.8vw, 23px)", lineHeight: 1.55, color: "var(--body)", marginBottom: isCompleted ? 0 : "18px" }}>
         {isCompleted ? (
           <>
             {displayed}
-            {!done && <span style={{ display: "inline-block", width: "1px", height: "14px", background: "rgba(90,65,155,0.50)", marginLeft: "2px", verticalAlign: "middle", animation: "pulse 1s infinite" }} />}
+            {!done && <span className="caret" />}
           </>
         ) : (
           result.question
@@ -150,31 +143,21 @@ function AgentInterpretation({
       </p>
 
       {!isCompleted && (
-        <form onSubmit={handleSubmit} style={{ display: "flex", gap: "10px", paddingLeft: "16px" }}>
+        <form onSubmit={handleSubmit} style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <input
             type="text"
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
             placeholder="Örn. iş görüşmesi, gündelik, spor…"
+            aria-label="Yanıtınız"
             disabled={isAnswering}
             style={{
-              flex: 1, fontFamily: "var(--font-body)", fontSize: "13px", color: "#17142a",
-              background: "rgba(255,255,255,0.5)", border: "0.5px solid rgba(23,20,42,0.14)",
-              borderRadius: "6px", padding: "10px 14px", outline: "none",
+              flex: "1 1 240px", minHeight: "48px", fontSize: "15px", color: "var(--ink)",
+              background: "rgba(255,255,255,0.85)", border: "1px solid rgba(40,25,30,0.12)",
+              borderRadius: "999px", padding: "0 20px", outline: "none",
             }}
           />
-          <button
-            type="submit"
-            disabled={isAnswering || !answer.trim()}
-            style={{
-              fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500,
-              color: "rgba(23,20,42,0.70)",
-              background: answer.trim() && !isAnswering ? "rgba(23,20,42,0.08)" : "rgba(23,20,42,0.04)",
-              border: "0.5px solid rgba(23,20,42,0.14)", borderRadius: "100px",
-              padding: "10px 22px", cursor: answer.trim() && !isAnswering ? "pointer" : "not-allowed",
-              whiteSpace: "nowrap",
-            }}
-          >
+          <button type="submit" className="btn" disabled={!canSend} style={{ ...primaryButton(canSend), minHeight: "48px", padding: "0 26px" }}>
             {isAnswering ? "Gönderiliyor…" : "Gönder"}
           </button>
         </form>
@@ -194,13 +177,6 @@ function ResultPanel({
 }) {
   const [showTech, setShowTech] = useState(false);
 
-  const s: React.CSSProperties = {
-    fontFamily: "var(--font-body)",
-    fontSize: "11px", fontWeight: 500,
-    letterSpacing: "0.14em", textTransform: "uppercase",
-    color: "rgba(23,20,42,0.42)", marginBottom: "10px",
-  };
-
   const techItems = [
     { label: "Çıkarım", value: `${result.cikarim_suresi_ms} ms` },
     { label: "Dosya", value: `${result.dosya_boyutu_mb} MB` },
@@ -210,62 +186,70 @@ function ResultPanel({
     { label: "Nötr Oran", value: `%${result.renk_analizi.genel_istatistikler.notr_oran}` },
   ];
 
-  return (
-    <div style={{ borderTop: "0.5px solid rgba(23,20,42,0.10)", paddingTop: "28px", display: "flex", flexDirection: "column", gap: "28px" }}>
+  const colors = result.renk_analizi.dominant_colors;
 
-      {/* Renk şeridi */}
-      <div style={{ height: "6px", borderRadius: "3px", overflow: "hidden", display: "flex" }}>
-        {result.renk_analizi.dominant_colors.map((r, i) => (
-          <div key={i} style={{ flex: r.yuzde, background: rgbToCss(r.rgb) }} />
-        ))}
+  return (
+    <section style={{ ...resultCard, display: "flex", flexDirection: "column", gap: "40px" }}>
+
+      {/* Dominant palet */}
+      <div>
+        <p style={{ ...label, marginBottom: "14px" }}>Dominant Palet</p>
+        <div style={{ display: "flex", height: "64px", borderRadius: "14px", overflow: "hidden" }}>
+          {colors.map((r, i) => (
+            <div key={i} title={`${r.isim} %${r.yuzde}`} style={{ flex: r.yuzde, background: rgbToCss(r.rgb) }} />
+          ))}
+        </div>
+        <div className="mono" style={{ display: "flex", marginTop: "10px", fontSize: "11px", color: "var(--muted)" }}>
+          {colors.map((r, i) => (
+            <span key={i} style={{ flex: r.yuzde, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", paddingRight: "6px" }}>
+              {r.yuzde >= 8 ? `${r.isim} %${r.yuzde}` : `%${r.yuzde}`}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* İki sütun */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "40px 56px" }}>
 
         {/* Stil tahmini */}
         <div>
-          <p style={s}>Stil Tahmini</p>
-          <h2 style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 400, color: "#17142a", letterSpacing: "-0.01em", lineHeight: 1.1, marginBottom: "6px" }}>
+          <p style={{ ...label, marginBottom: "8px" }}>Stil Tahmini</p>
+          <h2 className="italic-serif" style={{ fontSize: "clamp(60px, 6vw, 88px)", lineHeight: 0.95 }}>
             {result.stil.tahmin}
           </h2>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 300, color: "rgba(23,20,42,0.40)", marginBottom: "20px" }}>
+          <p className="mono" style={{ fontSize: "12px", color: "#3e3646", margin: "10px 0 26px" }}>
             {result.renk_analizi.stil_tahmini} · %{result.stil.guven} güven
           </p>
 
-          <p style={{ ...s, marginBottom: "12px" }}>Diğer Olasılıklar</p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+          <p style={{ ...label, marginBottom: "12px" }}>Diğer Olasılıklar</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {result.stil.diger_olasiliklar.map((item) => (
-              <div key={item.stil} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "8px 0", borderTop: "0.5px solid rgba(23,20,42,0.10)" }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 400, color: "rgba(23,20,42,0.45)", minWidth: "90px" }}>{item.stil}</span>
-                <div style={{ flex: 1, height: "2px", background: "rgba(23,20,42,0.07)", borderRadius: "1px", overflow: "hidden" }}>
-                  <div style={{ width: `${item.guven_yuzdesi}%`, height: "100%", background: "rgba(90,65,155,0.35)", borderRadius: "1px" }} />
-                </div>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)", minWidth: "28px", textAlign: "right" }}>%{item.guven_yuzdesi}</span>
+              <div key={item.stil} style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                <span style={{ fontSize: "14px", color: "var(--body)", width: "110px", flexShrink: 0 }}>{item.stil}</span>
+                <span style={{ flex: 1, height: "4px", background: "rgba(23,20,42,0.07)", borderRadius: "2px", overflow: "hidden" }}>
+                  <span style={{ display: "block", width: `${item.guven_yuzdesi}%`, height: "100%", borderRadius: "2px", background: "linear-gradient(90deg, #ff7a3d, #ff86b8)" }} />
+                </span>
+                <span className="mono" style={{ fontSize: "12px", color: "#3e3646", width: "38px", textAlign: "right" }}>%{item.guven_yuzdesi}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Uyum + Palet */}
+        {/* Uyum */}
         <div>
-          <p style={s}>Uyum Skoru</p>
-          <div style={{ display: "flex", alignItems: "baseline", gap: "6px", marginBottom: "4px" }}>
-            <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 400, color: "#17142a", lineHeight: 1 }}>
-              {result.renk_analizi.uyum_analizi.skor}
-            </span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "rgba(23,20,42,0.42)" }}>/ 100</span>
-          </div>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, padding: "2px 9px", borderRadius: "3px", background: "rgba(90,65,155,0.08)", color: "rgba(90,65,155,0.60)", display: "inline-block", marginBottom: "20px", letterSpacing: "0.04em" }}>
+          <p style={{ ...label, marginBottom: "8px" }}>Uyum Skoru</p>
+          <p className="italic-serif" style={{ fontSize: "clamp(60px, 6vw, 88px)", lineHeight: 0.95 }}>
+            {result.renk_analizi.uyum_analizi.skor}
+            <span className="mono" style={{ fontStyle: "normal", fontSize: "14px", color: "#3e3646" }}> / 100</span>
+          </p>
+          <span className="mono" style={{ display: "inline-block", marginTop: "14px", fontSize: "12px", padding: "5px 12px", borderRadius: "999px", background: "rgba(200,16,93,0.08)", color: "var(--accent)" }}>
             {result.renk_analizi.uyum_analizi.tur}
           </span>
-
-          <p style={s}>Dominant Palet</p>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            {result.renk_analizi.dominant_colors.map((r, i) => (
-              <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px" }}>
-                <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: rgbToCss(r.rgb), border: "0.5px solid rgba(23,20,42,0.10)" }} />
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", color: "rgba(23,20,42,0.42)" }}>%{r.yuzde}</span>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "26px" }}>
+            {colors.map((r, i) => (
+              <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+                <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: rgbToCss(r.rgb), boxShadow: "inset 0 0 0 1px rgba(23,20,42,0.08)" }} />
+                <span className="mono" style={{ fontSize: "11px", color: "var(--muted)" }}>%{r.yuzde}</span>
               </div>
             ))}
           </div>
@@ -276,26 +260,19 @@ function ResultPanel({
       <AgentInterpretation result={result} onSubmitAnswer={onSubmitAnswer} isAnswering={isAnswering} />
 
       {/* Teknik detaylar */}
-      <div>
+      <div style={{ borderTop: "1px solid rgba(23,20,42,0.08)", paddingTop: "18px" }}>
         <button
+          type="button"
           onClick={() => setShowTech(p => !p)}
-          style={{ display: "flex", alignItems: "center", gap: "6px", background: "none", border: "none", cursor: "pointer", padding: "0", marginBottom: showTech ? "14px" : "0" }}
+          aria-expanded={showTech}
+          style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", background: "none", border: "none", cursor: "pointer", padding: 0, fontSize: "14px", fontWeight: 500, color: "var(--ink)" }}
         >
-          <p style={{ ...s, marginBottom: 0 }}>Teknik Detaylar</p>
-          <ChevronDown style={{ width: "12px", height: "12px", color: "rgba(23,20,42,0.42)", transform: showTech ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
+          Teknik Detaylar
+          <ChevronDown style={{ width: "15px", height: "15px", transform: showTech ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
         </button>
-        {showTech && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" }}>
-            {techItems.map(({ label, value }) => (
-              <div key={label} style={{ padding: "12px 14px", background: "rgba(255,255,255,0.50)", border: "0.5px solid rgba(23,20,42,0.10)", borderRadius: "6px" }}>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: "9.5px", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(23,20,42,0.42)", marginBottom: "4px" }}>{label}</p>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 400, color: "rgba(23,20,42,0.65)" }}>{value}</p>
-              </div>
-            ))}
-          </div>
-        )}
+        {showTech && <div style={{ marginTop: "14px" }}><TechGrid items={techItems} /></div>}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -350,104 +327,81 @@ export default function ChromaPage() {
     } finally { setIsAnswering(false); }
   };
 
-  const labelStyle: React.CSSProperties = {
-    fontFamily: "var(--font-body)", fontSize: "9.5px", fontWeight: 500,
-    letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(23,20,42,0.42)",
-  };
+  const canAnalyze = !!selectedFile && !isLoading;
 
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "52px 40px 88px" }}>
+    <div style={{ maxWidth: "1040px", margin: "0 auto", padding: "clamp(48px, 6vw, 80px) var(--pad-x) 96px" }}>
 
-      {/* Başlık */}
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "48px" }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
-            <h1 style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "clamp(2rem, 3.5vw, 2.8rem)", fontWeight: 400, color: "#17142a", letterSpacing: "-0.01em", lineHeight: 1.1 }}>
-              Chroma
-            </h1>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, padding: "2px 9px", borderRadius: "3px", background: "rgba(90,65,155,0.08)", color: "rgba(90,65,155,0.60)", letterSpacing: "0.03em" }}>
-              v1.3
-            </span>
-          </div>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 300, color: "rgba(23,20,42,0.42)", lineHeight: 1.70, maxWidth: "440px" }}>
-            Keras tabanlı CNN Görüntü sınıflandırma ve stil analizi modelimin deterministik metriklerinin gücü ve inşa ettiğim Agentic workflowun bağlamsal LLM yorum gücü birleştirildi.
+      <ToolHeader
+        name="Chroma"
+        version="v1.3"
+        description="Keras tabanlı CNN Görüntü sınıflandırma ve stil analizi modelimin deterministik metriklerinin gücü ve inşa ettiğim Agentic workflowun bağlamsal LLM yorum gücü birleştirildi."
+        changelogOpen={showChangelog}
+        onToggleChangelog={() => setShowChangelog(p => !p)}
+      />
+
+      {showChangelog && (
+        <Changelog
+          entries={CHANGELOG.map(e => ({
+            version: e.version, date: e.date, current: e.current, items: e.items,
+            metaText: `acc ${e.meta.accuracy} · ${e.meta.epochs} epoch · ${e.meta.inference}`,
+          }))}
+        />
+      )}
+
+      {/* Upload alanı + analiz */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch", marginBottom: "40px" }}>
+        <label
+          className="drop"
+          style={{
+            flex: "1 1 460px", minWidth: 0, position: "relative", display: "flex", alignItems: "center", gap: "22px",
+            minHeight: "148px", padding: "24px 28px", borderRadius: "24px",
+            border: "1.5px dashed rgba(40,25,30,0.22)", background: "rgba(255,255,255,0.42)", cursor: "pointer",
+          }}
+        >
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            aria-label="Görüntü seç"
+            style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer", zIndex: 10 }}
+          />
+          {previewUrl ? (
+            <>
+              <span style={{ width: "96px", height: "96px", flexShrink: 0, borderRadius: "16px", overflow: "hidden", boxShadow: "0 10px 30px -16px rgba(60,30,20,0.5)" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={previewUrl} alt="Önizleme" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </span>
+              <span style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: 0 }}>
+                <span style={{ fontSize: "16px", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{selectedFile?.name}</span>
+                <span className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>JPEG · PNG · WEBP · Max 5MB</span>
+              </span>
+            </>
+          ) : (
+            <>
+              <span style={{ width: "72px", height: "72px", flexShrink: 0, borderRadius: "18px", background: "rgba(255,255,255,0.8)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <UploadCloud style={{ width: "28px", height: "28px", color: "var(--muted)" }} />
+              </span>
+              <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <span style={{ fontSize: "16px", fontWeight: 500 }}>Görüntü seçmek için tıklayın veya sürükleyin</span>
+                <span className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>JPEG · PNG · WEBP · Max 5MB</span>
+              </span>
+            </>
+          )}
+        </label>
+
+        <div style={{ flex: "0 1 260px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "10px" }}>
+          <button type="button" className="btn" onClick={handleAnalyze} disabled={!canAnalyze} style={primaryButton(canAnalyze)}>
+            {isLoading ? "Analiz Ediliyor…" : "Analiz Et"}
+          </button>
+          <p style={{ textAlign: "center", fontSize: "13px", color: "var(--muted)" }}>
+            Chroma bir yapay zeka modelidir ve hata yapabilir.
           </p>
         </div>
-
-        <button
-          onClick={() => setShowChangelog(p => !p)}
-          style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 500, color: showChangelog ? "rgba(23,20,42,0.60)" : "rgba(23,20,42,0.38)", background: "rgba(23,20,42,0.05)", border: "0.5px solid rgba(23,20,42,0.12)", borderRadius: "100px", padding: "8px 18px", cursor: "pointer", letterSpacing: "0.02em" }}
-        >
-          Sürüm Geçmişi
-        </button>
       </div>
 
-      {/* Changelog */}
-      {showChangelog && (
-        <div style={{ marginBottom: "32px", display: "flex", flexDirection: "column", gap: "0" }}>
-          {CHANGELOG.map((entry, i) => (
-            <div key={entry.version} style={{ padding: "20px 0", borderTop: "0.5px solid rgba(23,20,42,0.10)", ...(i === CHANGELOG.length - 1 ? { borderBottom: "0.5px solid rgba(23,20,42,0.10)" } : {}) }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-                <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "18px", color: "#17142a" }}>{entry.version}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>{entry.date}</span>
-                {entry.current && <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, padding: "1px 7px", borderRadius: "3px", background: "rgba(60,180,100,0.08)", color: "rgba(40,150,80,0.70)" }}>güncel</span>}
-                <span style={{ marginLeft: "auto", fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>acc {entry.meta.accuracy} · {entry.meta.epochs} epoch · {entry.meta.inference}</span>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                {entry.items.map((item, j) => (
-                  <div key={j} style={{ display: "flex", gap: "10px" }}>
-                    <span style={{ fontFamily: "var(--font-body)", fontSize: "12.5px", color: "rgba(23,20,42,0.42)", flexShrink: 0 }}>—</span>
-                    <span style={{ fontFamily: "var(--font-body)", fontSize: "12.5px", fontWeight: 300, color: "rgba(23,20,42,0.45)", lineHeight: 1.65 }}>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      {error && <ErrorNote>{error}</ErrorNote>}
 
-      {/* Upload alanı */}
-      <div style={{ position: "relative", border: "0.5px dashed rgba(23,20,42,0.16)", borderRadius: "8px", padding: "40px 24px", textAlign: "center", marginBottom: "20px", background: "rgba(255,255,255,0.30)", backdropFilter: "blur(8px)" }}>
-        <input type="file" accept="image/*" onChange={handleFileChange} style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer", zIndex: 10 }} />
-        {previewUrl ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "12px" }}>
-            <div style={{ width: "120px", height: "120px", borderRadius: "6px", overflow: "hidden", border: "0.5px solid rgba(23,20,42,0.10)" }}>
-              <img src={previewUrl} alt="Önizleme" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            </div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "rgba(90,65,155,0.60)", fontWeight: 500 }}>{selectedFile?.name}</p>
-          </div>
-        ) : (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
-            <UploadCloud style={{ width: "28px", height: "28px", color: "rgba(23,20,42,0.22)" }} />
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "13.5px", fontWeight: 400, color: "rgba(23,20,42,0.45)" }}>Görüntü seçmek için tıklayın veya sürükleyin</p>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>JPEG · PNG · WEBP · Max 5MB</p>
-          </div>
-        )}
-      </div>
-
-      {/* Analiz butonu */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", marginBottom: "28px" }}>
-        <button
-          onClick={handleAnalyze}
-          disabled={!selectedFile || isLoading}
-          style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "rgba(23,20,42,0.70)", background: selectedFile && !isLoading ? "rgba(23,20,42,0.08)" : "rgba(23,20,42,0.04)", border: "0.5px solid rgba(23,20,42,0.14)", borderRadius: "100px", padding: "12px 40px", cursor: selectedFile && !isLoading ? "pointer" : "not-allowed", letterSpacing: "0.02em", backdropFilter: "blur(10px)", transition: "background 0.2s" }}
-        >
-          {isLoading ? "Analiz Ediliyor…" : "Analiz Et"}
-        </button>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(23,20,42,0.42)", textAlign: "center" }}>
-          Chroma bir yapay zeka modelidir ve hata yapabilir.
-        </p>
-      </div>
-
-      {/* Hata */}
-      {error && (
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "14px 18px", background: "rgba(220,50,50,0.06)", border: "0.5px solid rgba(220,50,50,0.18)", borderRadius: "6px", marginBottom: "20px" }}>
-          <AlertCircle style={{ width: "16px", height: "16px", color: "rgba(200,50,50,0.70)", flexShrink: 0 }} />
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(200,50,50,0.80)" }}>{error}</p>
-        </div>
-      )}
-
-      {/* Sonuç */}
       {result && (
         <ResultPanel result={result} onSubmitAnswer={handleSubmitAnswer} isAnswering={isAnswering} />
       )}

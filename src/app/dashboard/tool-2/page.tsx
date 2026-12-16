@@ -1,8 +1,12 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { AlertCircle, ChevronDown, Upload, Download, FileText, Type, Scissors } from "lucide-react";
+import { ChevronDown, Upload, Download, FileText, Type, Scissors } from "lucide-react";
 import { API_CONFIG } from "@/src/config/api";
+import {
+  ToolHeader, Changelog, ErrorNote, TechGrid,
+  label, resultCard, primaryButton, ghostButton,
+} from "@/src/components/ui/ToolParts";
 
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 
@@ -48,39 +52,37 @@ const EXAMPLE_TEXTS = [
 
 // ─── Chunk Card ───────────────────────────────────────────────────────────────
 
-function ChunkCard({ chunk, boundary, isLast, delay }: { chunk: ChunkInfo; boundary?: BoundaryInfo; isLast: boolean; delay: number; }) {
+function ChunkCard({ chunk, boundary, isLast }: { chunk: ChunkInfo; boundary?: BoundaryInfo; isLast: boolean; }) {
   const prob = boundary?.probability ?? 0;
   const probPercent = Math.round(prob * 100);
 
   return (
-    <div style={{ animationDelay: `${delay}ms` }}>
-      <div style={{ padding: "18px 0", borderTop: "0.5px solid rgba(23,20,42,0.10)" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "10px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "9.5px", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(90,65,155,0.55)" }}>
-              Chunk {chunk.index + 1}
-            </span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", padding: "1px 7px", borderRadius: "3px", background: "rgba(23,20,42,0.04)", border: "0.5px solid rgba(23,20,42,0.10)", color: "rgba(23,20,42,0.45)" }}>
+    <div>
+      <div style={{ padding: "4px 0" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span style={{ ...label, color: "var(--accent)" }}>Chunk {chunk.index + 1}</span>
+            <span className="mono" style={{ fontSize: "11px", padding: "3px 9px", borderRadius: "999px", background: "#f8f3ef", color: "var(--muted)" }}>
               {chunk.n_sentences} cümle
             </span>
           </div>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "10.5px", color: "rgba(23,20,42,0.42)" }}>
+          <span className="mono" style={{ fontSize: "11px", color: "var(--muted)" }}>
             {chunk.start_sent}–{chunk.end_sent}
           </span>
         </div>
-        <p style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "14.5px", color: "rgba(23,20,42,0.60)", lineHeight: 1.78 }}>
+        <p className="serif" style={{ fontSize: "18px", lineHeight: 1.6, color: "var(--body)" }}>
           {chunk.text}
         </p>
       </div>
 
       {!isLast && boundary && (
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "6px 0" }}>
-          <div style={{ flex: 1, height: "0.5px", background: "rgba(23,20,42,0.42)" }} />
-          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <Scissors style={{ width: "11px", height: "11px", color: `rgba(90,65,155,${0.2 + prob * 0.6})` }} />
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", color: "rgba(23,20,42,0.42)" }}>{probPercent}%</span>
-          </div>
-          <div style={{ flex: 1, height: "0.5px", background: "rgba(23,20,42,0.42)" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px 0", color: "var(--accent)" }}>
+          <span style={{ flex: 1, borderTop: `1px dashed rgba(200,16,93,${0.25 + prob * 0.6})` }} />
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Scissors style={{ width: "13px", height: "13px", opacity: 0.35 + prob * 0.65 }} />
+            <span className="mono" style={{ fontSize: "12px" }}>{probPercent}%</span>
+          </span>
+          <span style={{ flex: 1, borderTop: `1px dashed rgba(200,16,93,${0.25 + prob * 0.6})` }} />
         </div>
       )}
     </div>
@@ -105,56 +107,44 @@ function ResultPanel({ result }: { result: ChunkResponse }) {
     result.boundaries.find(b => { const c = result.chunks[chunkIndex]; return b.position === c?.end_sent; });
 
   return (
-    <div style={{ borderTop: "0.5px solid rgba(23,20,42,0.10)", paddingTop: "28px", display: "flex", flexDirection: "column", gap: "0" }}>
+    <section style={resultCard}>
 
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "20px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "22px", color: "#17142a" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingBottom: "20px", borderBottom: "1px solid rgba(23,20,42,0.08)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <span className="italic-serif" style={{ fontSize: "clamp(32px, 3.4vw, 44px)", lineHeight: 1 }}>
             {result.n_chunks} anlamsal chunk
           </span>
-          <div style={{ display: "flex", gap: "4px" }}>
+          <div style={{ display: "flex", gap: "5px" }}>
             {result.boundaries.map((b, i) => (
-              <div key={i} style={{ width: "5px", height: "5px", borderRadius: "50%", background: `rgba(90,65,155,${0.15 + b.probability * 0.70})` }} title={`%${Math.round(b.probability * 100)}`} />
+              <div key={i} style={{ width: "7px", height: "7px", borderRadius: "50%", background: `rgba(200,16,93,${0.15 + b.probability * 0.75})` }} title={`%${Math.round(b.probability * 100)}`} />
             ))}
           </div>
         </div>
 
         <button
+          type="button"
           onClick={() => setShowTech(p => !p)}
-          style={{ display: "flex", alignItems: "center", gap: "5px", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+          aria-expanded={showTech}
+          style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", background: "none", border: "none", cursor: "pointer", padding: 0, fontSize: "14px", fontWeight: 500, color: "var(--ink)" }}
         >
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "9.5px", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(23,20,42,0.42)" }}>
-            Teknik Detaylar
-          </span>
-          <ChevronDown style={{ width: "12px", height: "12px", color: "rgba(23,20,42,0.42)", transform: showTech ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
+          Teknik Detaylar
+          <ChevronDown style={{ width: "15px", height: "15px", transform: showTech ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
         </button>
       </div>
 
-      {/* Teknik detaylar */}
-      {showTech && (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", marginBottom: "20px" }}>
-          {techItems.map(({ label, value }) => (
-            <div key={label} style={{ padding: "12px 14px", background: "rgba(255,255,255,0.50)", border: "0.5px solid rgba(23,20,42,0.10)", borderRadius: "6px" }}>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "9.5px", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(23,20,42,0.42)", marginBottom: "4px" }}>{label}</p>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 400, color: "rgba(23,20,42,0.65)" }}>{value}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      {showTech && <div style={{ marginTop: "20px" }}><TechGrid items={techItems} /></div>}
 
       {/* Chunk listesi */}
-      <div>
+      <div style={{ marginTop: "26px" }}>
         {result.chunks.map((chunk, i) => (
-          <ChunkCard key={chunk.index} chunk={chunk} boundary={getBoundary(i)} isLast={i === result.chunks.length - 1} delay={i * 60} />
+          <ChunkCard key={chunk.index} chunk={chunk} boundary={getBoundary(i)} isLast={i === result.chunks.length - 1} />
         ))}
-        <div style={{ borderTop: "0.5px solid rgba(23,20,42,0.10)", paddingTop: "16px", marginTop: "4px" }}>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>
-            mE5-small + Custom Transformer · Seam v1.1
-          </p>
-        </div>
       </div>
-    </div>
+      <p className="mono" style={{ marginTop: "26px", paddingTop: "16px", borderTop: "1px solid rgba(23,20,42,0.08)", fontSize: "12px", color: "var(--muted)" }}>
+        mE5-small + Custom Transformer · Seam v1.1
+      </p>
+    </section>
   );
 }
 
@@ -204,72 +194,55 @@ export default function SeamPage() {
   };
 
   const isOverLimit = text.length > 50000;
+  const canChunkText = !!text.trim() && !isLoading && !isOverLimit;
+  const canChunkFile = !!file && !isLoading;
 
-  const btnStyle = (active: boolean): React.CSSProperties => ({
-    flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "7px",
-    padding: "9px 0", borderRadius: "5px", border: "none", cursor: "pointer",
-    fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: active ? 500 : 400, letterSpacing: "0.02em",
-    background: active ? "rgba(255,255,255,0.60)" : "transparent",
-    color: active ? "rgba(23,20,42,0.70)" : "rgba(23,20,42,0.35)",
-    transition: "all 0.15s",
+  const tabStyle = (active: boolean): React.CSSProperties => ({
+    flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+    minHeight: "44px", borderRadius: "999px", border: "none", cursor: "pointer",
+    fontSize: "14px", fontWeight: active ? 500 : 400,
+    background: active ? "#ffffff" : "transparent",
+    boxShadow: active ? "0 6px 20px -12px rgba(60,30,20,0.35)" : "none",
+    color: active ? "var(--ink)" : "var(--muted)",
+    transition: "all 0.2s",
   });
 
+  const disclaimer = (
+    <p style={{ textAlign: "center", fontSize: "13px", color: "var(--muted)" }}>Seam bir yapay zeka modelidir ve hata yapabilir.</p>
+  );
+
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "52px 40px 88px" }}>
+    <div style={{ maxWidth: "1040px", margin: "0 auto", padding: "clamp(48px, 6vw, 80px) var(--pad-x) 96px" }}>
 
-      {/* Başlık */}
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "48px" }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
-            <h1 style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "clamp(2rem, 3.5vw, 2.8rem)", fontWeight: 400, color: "#17142a", letterSpacing: "-0.01em", lineHeight: 1.1 }}>
-              Seam
-            </h1>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, padding: "2px 9px", borderRadius: "3px", background: "rgba(90,65,155,0.08)", color: "rgba(90,65,155,0.60)", letterSpacing: "0.03em" }}>
-              v1.1
-            </span>
-          </div>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 300, color: "rgba(23,20,42,0.42)", lineHeight: 1.70, maxWidth: "440px" }}>
-            PyTorch Transformer. RAG pipeline'ları için bilgi kaybı olmaksızın anlamsal metin bölütleme.
-          </p>
-        </div>
+      <ToolHeader
+        name="Seam"
+        version="v1.1"
+        description="PyTorch Transformer. RAG pipeline'ları için bilgi kaybı olmaksızın anlamsal metin bölütleme."
+        changelogOpen={showChangelog}
+        onToggleChangelog={() => setShowChangelog(p => !p)}
+      />
 
-        <button
-          onClick={() => setShowChangelog(p => !p)}
-          style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 500, color: showChangelog ? "rgba(23,20,42,0.60)" : "rgba(23,20,42,0.38)", background: "rgba(23,20,42,0.05)", border: "0.5px solid rgba(23,20,42,0.12)", borderRadius: "100px", padding: "8px 18px", cursor: "pointer", letterSpacing: "0.02em" }}
-        >
-          Sürüm Geçmişi
-        </button>
-      </div>
-
-      {/* Changelog */}
       {showChangelog && (
-        <div style={{ marginBottom: "32px" }}>
-          {CHANGELOG.map((entry, i) => (
-            <div key={entry.version} style={{ padding: "20px 0", borderTop: "0.5px solid rgba(23,20,42,0.10)", ...(i === CHANGELOG.length - 1 ? { borderBottom: "0.5px solid rgba(23,20,42,0.10)" } : {}) }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-                <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "18px", color: "#17142a" }}>{entry.version}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}>{entry.date}</span>
-                {entry.current && <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, padding: "1px 7px", borderRadius: "3px", background: "rgba(60,180,100,0.08)", color: "rgba(40,150,80,0.70)" }}>güncel</span>}
-                <span style={{ marginLeft: "auto", fontFamily: "var(--font-body)", fontSize: "11px", color: "rgba(23,20,42,0.42)" }}> Context_window {entry.meta.Context_window} · threshold {entry.meta.threshold}</span>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                {entry.items.map((item, j) => (
-                  <div key={j} style={{ display: "flex", gap: "10px" }}>
-                    <span style={{ fontFamily: "var(--font-body)", fontSize: "12.5px", color: "rgba(23,20,42,0.42)", flexShrink: 0 }}>—</span>
-                    <span style={{ fontFamily: "var(--font-body)", fontSize: "12.5px", fontWeight: 300, color: "rgba(23,20,42,0.45)", lineHeight: 1.65 }}>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <Changelog
+          entries={CHANGELOG.map(e => ({
+            version: e.version, date: e.date, current: e.current, items: e.items,
+            metaText: `Context_window ${e.meta.Context_window} · threshold ${e.meta.threshold}`,
+          }))}
+        />
       )}
 
       {/* Tab */}
-      <div style={{ display: "flex", background: "rgba(23,20,42,0.05)", border: "0.5px solid rgba(23,20,42,0.09)", borderRadius: "8px", padding: "3px", gap: "3px", marginBottom: "20px" }}>
+      <div role="tablist" style={{ display: "flex", maxWidth: "360px", background: "rgba(255,255,255,0.45)", borderRadius: "999px", padding: "4px", gap: "4px", marginBottom: "24px" }}>
         {(["file", "text"] as const).map(m => (
-          <button key={m} onClick={() => { setMode(m); setResult(null); setFileResult(null); setError(null); }} style={btnStyle(mode === m)}>
-            {m === "file" ? <FileText style={{ width: "13px", height: "13px" }} /> : <Type style={{ width: "13px", height: "13px" }} />}
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={mode === m}
+            onClick={() => { setMode(m); setResult(null); setFileResult(null); setError(null); }}
+            style={tabStyle(mode === m)}
+          >
+            {m === "file" ? <FileText style={{ width: "15px", height: "15px" }} /> : <Type style={{ width: "15px", height: "15px" }} />}
             {m === "file" ? "Dosya" : "Metin"}
           </button>
         ))}
@@ -278,42 +251,47 @@ export default function SeamPage() {
       {/* Metin modu */}
       {mode === "text" && (
         <>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(23,20,42,0.42)" }}>Örnek:</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px", flexWrap: "wrap" }}>
+            <span style={label}>Örnek:</span>
             {EXAMPLE_TEXTS.map(ex => (
-              <button key={ex.label} onClick={() => { setText(ex.text); setResult(null); setError(null); textareaRef.current?.focus(); }}
-                style={{ fontFamily: "var(--font-body)", fontSize: "11px", padding: "3px 10px", borderRadius: "3px", background: "rgba(255,255,255,0.40)", border: "0.5px solid rgba(23,20,42,0.10)", color: "rgba(23,20,42,0.40)", cursor: "pointer" }}>
+              <button
+                key={ex.label}
+                type="button"
+                className="btn"
+                onClick={() => { setText(ex.text); setResult(null); setError(null); textareaRef.current?.focus(); }}
+                style={{ ...ghostButton, minHeight: "36px", padding: "0 14px", fontSize: "13px" }}
+              >
                 {ex.label}
               </button>
             ))}
           </div>
 
-          <div style={{ position: "relative", marginBottom: "16px" }}>
+          <div style={{ position: "relative", marginBottom: "20px" }}>
             <textarea
               ref={textareaRef} value={text}
               onChange={e => { setText(e.target.value); setResult(null); setError(null); }}
               placeholder="Metni buraya yapıştırın…" rows={10}
-              style={{ width: "100%", resize: "none", borderRadius: "8px", padding: "18px 20px", fontFamily: "var(--font-display)", fontStyle: text ? "italic" : "normal", fontSize: "14.5px", lineHeight: 1.78, color: "rgba(23,20,42,0.65)", background: "rgba(255,255,255,0.35)", border: `0.5px solid ${isOverLimit ? "rgba(200,50,50,0.30)" : "rgba(23,20,42,0.12)"}`, outline: "none", backdropFilter: "blur(8px)" }}
+              aria-label="Metin"
+              style={{
+                width: "100%", resize: "none", borderRadius: "24px", padding: "24px 26px 40px",
+                fontFamily: "var(--font-display)", fontSize: "18px", lineHeight: 1.65, color: "var(--body)",
+                background: "rgba(255,255,255,0.7)", border: `1px solid ${isOverLimit ? "rgba(200,50,50,0.4)" : "rgba(40,25,30,0.1)"}`,
+                boxShadow: "var(--shadow-card)", outline: "none",
+              }}
             />
-            <span style={{ position: "absolute", bottom: "12px", right: "16px", fontFamily: "var(--font-body)", fontSize: "10.5px", color: isOverLimit ? "rgba(200,50,50,0.70)" : "rgba(23,20,42,0.42)" }}>
+            <span className="mono" style={{ position: "absolute", bottom: "16px", right: "22px", fontSize: "11px", color: isOverLimit ? "#b42323" : "var(--muted)" }}>
               {text.length.toLocaleString()} / 50.000
             </span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", marginBottom: "24px" }}>
-            <button onClick={handleChunk} disabled={!text.trim() || isLoading || isOverLimit}
-              style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "rgba(23,20,42,0.70)", background: text.trim() && !isLoading && !isOverLimit ? "rgba(23,20,42,0.08)" : "rgba(23,20,42,0.04)", border: "0.5px solid rgba(23,20,42,0.14)", borderRadius: "100px", padding: "12px 40px", cursor: text.trim() && !isLoading && !isOverLimit ? "pointer" : "not-allowed", letterSpacing: "0.02em", backdropFilter: "blur(10px)" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", marginBottom: "36px" }}>
+            <button type="button" className="btn" onClick={handleChunk} disabled={!canChunkText} style={primaryButton(canChunkText)}>
               {isLoading ? "Analiz Ediliyor…" : "Chunk'la"}
             </button>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 300, color: "rgba(23,20,42,0.50)", textAlign: "center" }}>Seam bir yapay zeka modelidir ve hata yapabilir.</p>
+            {disclaimer}
           </div>
 
-          {error && (
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "14px 18px", background: "rgba(220,50,50,0.06)", border: "0.5px solid rgba(220,50,50,0.18)", borderRadius: "6px", marginBottom: "20px" }}>
-              <AlertCircle style={{ width: "16px", height: "16px", color: "rgba(200,50,50,0.70)", flexShrink: 0 }} />
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(200,50,50,0.80)" }}>{error}</p>
-            </div>
-          )}
+          {error && <ErrorNote>{error}</ErrorNote>}
           {result && <ResultPanel result={result} />}
         </>
       )}
@@ -324,61 +302,67 @@ export default function SeamPage() {
           <input ref={fileInputRef} type="file" accept=".pdf,.docx" className="hidden"
             onChange={e => { const f = e.target.files?.[0] ?? null; setFile(f); setFileResult(null); setError(null); }} />
 
-          <div
-            onClick={() => fileInputRef.current?.click()}
-            onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={e => { e.preventDefault(); setIsDragging(false); const f = e.dataTransfer.files?.[0]; if (f && (f.name.endsWith(".pdf") || f.name.endsWith(".docx"))) { setFile(f); setFileResult(null); setError(null); } }}
-            style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "12px", minHeight: "180px", borderRadius: "8px", border: `0.5px dashed ${isDragging ? "rgba(90,65,155,0.40)" : file ? "rgba(90,65,155,0.25)" : "rgba(23,20,42,0.12)"}`, background: isDragging ? "rgba(90,65,155,0.04)" : "rgba(255,255,255,0.30)", backdropFilter: "blur(8px)", cursor: "pointer", marginBottom: "16px", transition: "all 0.15s" }}
-          >
-            {file ? (
-              <>
-                <FileText style={{ width: "26px", height: "26px", color: "rgba(90,65,155,0.55)" }} />
-                <div style={{ textAlign: "center" }}>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "rgba(23,20,42,0.60)" }}>{file.name}</p>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(23,20,42,0.42)", marginTop: "3px" }}>{(file.size / (1024 * 1024)).toFixed(2)} MB · {file.name.split(".").pop()?.toUpperCase()}</p>
-                </div>
-                <button onClick={e => { e.stopPropagation(); setFile(null); setFileResult(null); }}
-                  style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(23,20,42,0.35)", background: "none", border: "0.5px solid rgba(23,20,42,0.12)", borderRadius: "100px", padding: "4px 12px", cursor: "pointer" }}>
-                  Değiştir
-                </button>
-              </>
-            ) : (
-              <>
-                <Upload style={{ width: "24px", height: "24px", color: "rgba(23,20,42,0.42)" }} />
-                <div style={{ textAlign: "center" }}>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "13.5px", color: "rgba(23,20,42,0.42)" }}>PDF veya DOCX sürükle ya da tıkla</p>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(23,20,42,0.42)", marginTop: "4px" }}>Maks. 10 MB</p>
-                </div>
-              </>
-            )}
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", marginBottom: "24px" }}>
-            <button onClick={handleFileChunk} disabled={!file || isLoading}
-              style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 500, color: "rgba(23,20,42,0.70)", background: file && !isLoading ? "rgba(23,20,42,0.08)" : "rgba(23,20,42,0.04)", border: "0.5px solid rgba(23,20,42,0.14)", borderRadius: "100px", padding: "12px 40px", cursor: file && !isLoading ? "pointer" : "not-allowed", letterSpacing: "0.02em", backdropFilter: "blur(10px)" }}>
-              {isLoading ? "İşleniyor…" : "Analiz ve Embedding"}
-            </button>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(23,20,42,0.42)" }}>Seam bir yapay zeka modelidir ve hata yapabilir.</p>
-          </div>
-
-          {error && (
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "14px 18px", background: "rgba(220,50,50,0.06)", border: "0.5px solid rgba(220,50,50,0.18)", borderRadius: "6px", marginBottom: "20px" }}>
-              <AlertCircle style={{ width: "16px", height: "16px", color: "rgba(200,50,50,0.70)", flexShrink: 0 }} />
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "rgba(200,50,50,0.80)" }}>{error}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch", marginBottom: "36px" }}>
+            <div
+              role="button"
+              tabIndex={0}
+              className="drop"
+              onClick={() => fileInputRef.current?.click()}
+              onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInputRef.current?.click(); } }}
+              onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={e => { e.preventDefault(); setIsDragging(false); const f = e.dataTransfer.files?.[0]; if (f && (f.name.endsWith(".pdf") || f.name.endsWith(".docx"))) { setFile(f); setFileResult(null); setError(null); } }}
+              style={{
+                flex: "1 1 460px", minWidth: 0, display: "flex", alignItems: "center", gap: "22px",
+                minHeight: "148px", padding: "24px 28px", borderRadius: "24px", cursor: "pointer",
+                border: `1.5px dashed ${isDragging ? "rgba(200,16,93,0.55)" : file ? "rgba(200,16,93,0.3)" : "rgba(40,25,30,0.22)"}`,
+                background: isDragging ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.42)",
+              }}
+            >
+              <span style={{ width: "72px", height: "72px", flexShrink: 0, borderRadius: "18px", background: "rgba(255,255,255,0.85)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {file
+                  ? <FileText style={{ width: "28px", height: "28px", color: "var(--accent)" }} />
+                  : <Upload style={{ width: "26px", height: "26px", color: "var(--muted)" }} />}
+              </span>
+              {file ? (
+                <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "6px", minWidth: 0 }}>
+                  <span style={{ fontSize: "16px", fontWeight: 500, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{file.name}</span>
+                  <span className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>{(file.size / (1024 * 1024)).toFixed(2)} MB · {file.name.split(".").pop()?.toUpperCase()}</span>
+                  <button
+                    type="button"
+                    onClick={e => { e.stopPropagation(); setFile(null); setFileResult(null); }}
+                    style={{ ...ghostButton, minHeight: "36px", padding: "0 14px", fontSize: "13px", marginTop: "4px" }}
+                  >
+                    Değiştir
+                  </button>
+                </span>
+              ) : (
+                <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <span style={{ fontSize: "16px", fontWeight: 500 }}>PDF veya DOCX sürükle ya da tıkla</span>
+                  <span className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>Maks. 10 MB</span>
+                </span>
+              )}
             </div>
-          )}
+
+            <div style={{ flex: "0 1 260px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "10px" }}>
+              <button type="button" className="btn" onClick={handleFileChunk} disabled={!canChunkFile} style={primaryButton(canChunkFile)}>
+                {isLoading ? "İşleniyor…" : "Analiz ve Embedding"}
+              </button>
+              {disclaimer}
+            </div>
+          </div>
+
+          {error && <ErrorNote>{error}</ErrorNote>}
 
           {fileResult && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 0", borderTop: "0.5px solid rgba(23,20,42,0.10)", marginBottom: "8px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "14px", padding: "20px 26px", borderRadius: "20px", background: "linear-gradient(135deg, rgba(255,235,222,0.9), rgba(255,232,242,0.9))" }}>
                 <div>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 500, color: "rgba(90,65,155,0.65)", letterSpacing: "0.04em", marginBottom: "3px" }}>RAG İÇİN HAZIR</p>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "rgba(23,20,42,0.35)" }}>{fileResult.n_chunks} chunk · {fileResult.n_sentences} cümle · 384-dim embedding</p>
+                  <p style={{ ...label, color: "var(--accent)", marginBottom: "4px" }}>RAG İÇİN HAZIR</p>
+                  <p className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>{fileResult.n_chunks} chunk · {fileResult.n_sentences} cümle · 384-dim embedding</p>
                 </div>
-                <button onClick={() => downloadJson(fileResult)}
-                  style={{ display: "flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 500, color: "rgba(23,20,42,0.65)", background: "rgba(23,20,42,0.05)", border: "0.5px solid rgba(23,20,42,0.12)", borderRadius: "100px", padding: "8px 18px", cursor: "pointer" }}>
-                  <Download style={{ width: "13px", height: "13px" }} />
+                <button type="button" className="btn" onClick={() => downloadJson(fileResult)} style={{ ...ghostButton, background: "#ffffff" }}>
+                  <Download style={{ width: "15px", height: "15px" }} />
                   JSON İndir
                 </button>
               </div>
