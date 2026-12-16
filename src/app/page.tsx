@@ -226,9 +226,6 @@ export default function LandingPage() {
         {/* ── HAKKIMDA ── */}
         <section id="hakkimda" style={{ position: "relative", padding: "clamp(120px, 13vw, 190px) var(--pad-x) clamp(100px, 11vw, 160px)" }}>
           <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "30px" }}>Hakkımda</p>
-          <h2 className="serif" style={{ textAlign: "center", fontWeight: 400, fontSize: "clamp(40px, 5vw, 80px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
-            Ömer Faruk <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Pirhasanoğlu</span>
-          </h2>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "40px clamp(32px, 5vw, 72px)", maxWidth: "1120px", margin: "clamp(60px, 7vw, 92px) auto 0" }}>
             <p style={{ flex: "1.4 1 420px", minWidth: 0, paddingTop: "18px", borderTop: "1px solid var(--line)", fontSize: "16px", lineHeight: 1.8, color: "var(--body)" }}>
