@@ -45,7 +45,7 @@ export default function Footer() {
           position: "relative",
           margin: "0 auto",
           maxWidth: "1100px",
-          fontSize: "clamp(56px, 8.4vw, 140px)",
+          fontSize: "clamp(50px, 7vw, 116px)",
           lineHeight: 0.94,
           letterSpacing: "-0.03em",
           textShadow: "0 2px 40px rgba(40,15,10,0.35)",

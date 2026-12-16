@@ -70,11 +70,11 @@ export function ToolHeader({
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "24px", marginBottom: "44px" }}>
       <div style={{ maxWidth: "640px" }}>
-        <h1 className="italic-serif" style={{ fontSize: "clamp(76px, 9vw, 132px)", lineHeight: 0.88, letterSpacing: "-0.035em" }}>
+        <h1 className="italic-serif" style={{ fontSize: "clamp(64px, 7vw, 108px)", lineHeight: 0.9, letterSpacing: "-0.035em" }}>
           {name}
           <span style={{ marginLeft: "0.5em", fontSize: "0.22em", letterSpacing: 0 }}>{version}</span>
         </h1>
-        <p style={{ marginTop: "22px", fontSize: "17px", lineHeight: 1.65, color: "var(--body)" }}>{description}</p>
+        <p style={{ marginTop: "20px", fontSize: "16px", lineHeight: 1.65, color: "var(--body)" }}>{description}</p>
       </div>
       <button
         type="button"

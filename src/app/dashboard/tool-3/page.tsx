@@ -15,7 +15,7 @@ export default function Tool3Page() {
         textAlign: "center",
       }}
     >
-      <h1 className="italic-serif" style={{ fontSize: "clamp(64px, 8vw, 120px)", lineHeight: 0.9, letterSpacing: "-0.03em" }}>
+      <h1 className="italic-serif" style={{ fontSize: "clamp(56px, 6.5vw, 100px)", lineHeight: 0.9, letterSpacing: "-0.03em" }}>
         Yakında
       </h1>
 

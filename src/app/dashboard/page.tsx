@@ -42,7 +42,7 @@ const body: CSSProperties = {
   flex: 1,
 };
 
-const nameStyle: CSSProperties = { fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "56px", lineHeight: 1 };
+const nameStyle: CSSProperties = { fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "48px", lineHeight: 1 };
 const descStyle: CSSProperties = { fontSize: "15.5px", lineHeight: 1.65, color: "var(--body)" };
 const techStyle: CSSProperties = { fontFamily: "var(--font-mono)", letterSpacing: "0.02em", fontSize: "12px", lineHeight: 1.9, color: "var(--muted)" };
 const goStyle: CSSProperties = {
@@ -62,8 +62,8 @@ const goStyle: CSSProperties = {
 
 export default function DashboardPage() {
   return (
-    <div style={{ padding: "clamp(56px, 7vw, 96px) var(--pad-x) 88px" }}>
-      <h1 className="italic-serif" style={{ fontSize: "clamp(52px, 6vw, 92px)", lineHeight: 0.95, letterSpacing: "-0.03em" }}>
+    <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "clamp(56px, 7vw, 96px) var(--pad-x) 88px" }}>
+      <h1 className="italic-serif" style={{ fontSize: "clamp(46px, 5vw, 76px)", lineHeight: 0.95, letterSpacing: "-0.03em" }}>
         Geliştirdiğim Modeller
       </h1>
 

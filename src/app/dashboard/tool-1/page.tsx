@@ -214,7 +214,7 @@ function ResultPanel({
         {/* Stil tahmini */}
         <div>
           <p style={{ ...label, marginBottom: "8px" }}>Stil Tahmini</p>
-          <h2 className="italic-serif" style={{ fontSize: "clamp(60px, 6vw, 88px)", lineHeight: 0.95 }}>
+          <h2 className="italic-serif" style={{ fontSize: "clamp(52px, 5vw, 76px)", lineHeight: 0.95 }}>
             {result.stil.tahmin}
           </h2>
           <p className="mono" style={{ fontSize: "12px", color: "#3e3646", margin: "10px 0 26px" }}>
@@ -238,7 +238,7 @@ function ResultPanel({
         {/* Uyum */}
         <div>
           <p style={{ ...label, marginBottom: "8px" }}>Uyum Skoru</p>
-          <p className="italic-serif" style={{ fontSize: "clamp(60px, 6vw, 88px)", lineHeight: 0.95 }}>
+          <p className="italic-serif" style={{ fontSize: "clamp(52px, 5vw, 76px)", lineHeight: 0.95 }}>
             {result.renk_analizi.uyum_analizi.skor}
             <span className="mono" style={{ fontStyle: "normal", fontSize: "14px", color: "#3e3646" }}> / 100</span>
           </p>

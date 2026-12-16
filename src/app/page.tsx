@@ -77,7 +77,7 @@ const mono = (size: number, color = "var(--muted)"): CSSProperties => ({
 
 function Scissors() {
   return (
-    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ verticalAlign: "-2px", marginRight: "6px" }}>
+    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }}>
       <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" />
     </svg>
   );
@@ -106,18 +106,18 @@ function ChromaSpecimen() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 40px" }}>
         <div style={{ flex: "1 1 200px" }}>
           <p style={{ ...mono(11), textTransform: "uppercase", marginBottom: "6px" }}>Stil Tahmini</p>
-          <p className="italic-serif" style={{ fontSize: "54px", lineHeight: 1 }}>{d.style}</p>
+          <p className="italic-serif" style={{ fontSize: "46px", lineHeight: 1 }}>{d.style}</p>
           <p style={{ ...mono(12, "#3e3646"), marginTop: "6px" }}>%{d.confidence} güven</p>
         </div>
         <div style={{ flex: "1 1 160px" }}>
           <p style={{ ...mono(11), textTransform: "uppercase", marginBottom: "6px" }}>Uyum Skoru</p>
-          <p className="italic-serif" style={{ fontSize: "54px", lineHeight: 1 }}>
+          <p className="italic-serif" style={{ fontSize: "46px", lineHeight: 1 }}>
             {d.score}<span style={{ ...mono(13, "#3e3646"), fontStyle: "normal" }}> / 100</span>
           </p>
           <p style={{ ...mono(12, "#3e3646"), marginTop: "6px" }}>{d.harmony}</p>
         </div>
       </div>
-      <p className="italic-serif" style={{ marginTop: "22px", paddingTop: "18px", borderTop: "1px solid rgba(23,20,42,0.08)", fontSize: "19px", lineHeight: 1.5, color: "var(--body)" }}>
+      <p className="italic-serif" style={{ marginTop: "22px", paddingTop: "18px", borderTop: "1px solid rgba(23,20,42,0.08)", fontSize: "18px", lineHeight: 1.5, color: "var(--body)" }}>
         {d.comment}<span className="caret" />
       </p>
     </div>
@@ -134,7 +134,7 @@ function SeamSpecimen() {
       <div style={{ paddingTop: "18px" }}>
         {d.chunks.map((text, i) => (
           <div key={i}>
-            <p className="serif" style={{ fontSize: "19px", lineHeight: 1.55, color: "var(--body)" }}>{text}</p>
+            <p className="serif" style={{ fontSize: "18px", lineHeight: 1.55, color: "var(--body)" }}>{text}</p>
             {i < d.boundaries.length && (
               <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 0", color: "var(--accent)" }}>
                 <span style={{ flex: 1, borderTop: "1px dashed currentColor" }} />
@@ -202,7 +202,7 @@ export default function LandingPage() {
             </p>
             <h1
               className="italic-serif reveal reveal-2"
-              style={{ fontSize: "clamp(60px, 10.5vw, 176px)", lineHeight: 0.92, letterSpacing: "-0.03em", color: "#ffffff", textShadow: "0 2px 36px rgba(170,60,30,0.32)" }}
+              style={{ fontSize: "clamp(54px, 8.4vw, 144px)", lineHeight: 0.94, letterSpacing: "-0.03em", color: "#ffffff", textShadow: "0 2px 36px rgba(170,60,30,0.32)" }}
             >
               &quot;Attention&quot; is all<br />you need.
             </h1>
@@ -226,12 +226,12 @@ export default function LandingPage() {
         {/* ── HAKKIMDA ── */}
         <section id="hakkimda" style={{ position: "relative", padding: "clamp(120px, 13vw, 190px) var(--pad-x) clamp(100px, 11vw, 160px)" }}>
           <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "30px" }}>Hakkımda</p>
-          <h2 className="serif" style={{ textAlign: "center", fontWeight: 400, fontSize: "clamp(44px, 6vw, 96px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
+          <h2 className="serif" style={{ textAlign: "center", fontWeight: 400, fontSize: "clamp(40px, 5vw, 80px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
             Ömer Faruk <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Pirhasanoğlu</span>
           </h2>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "40px clamp(32px, 5vw, 72px)", maxWidth: "1120px", margin: "clamp(60px, 7vw, 92px) auto 0" }}>
-            <p style={{ flex: "1.4 1 420px", minWidth: 0, paddingTop: "18px", borderTop: "1px solid var(--line)", fontSize: "17px", lineHeight: 1.8, color: "var(--body)" }}>
+            <p style={{ flex: "1.4 1 420px", minWidth: 0, paddingTop: "18px", borderTop: "1px solid var(--line)", fontSize: "16px", lineHeight: 1.8, color: "var(--body)" }}>
               Derin öğrenme, bilgisayarla görme, doğal dil işleme ve Agentic workflow
               alanlarında uzmanlaşmakta olan 4. sınıf Bilgisayar Mühendisliği öğrencisiyim.
               Kısıtlı donanım kaynaklarıyla verimli model eğitimi ve ölçülebilir
@@ -257,7 +257,7 @@ export default function LandingPage() {
         <section id="modeller" style={{ position: "relative", padding: "0 clamp(12px, 2vw, 28px) clamp(80px, 9vw, 120px)" }}>
           <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "clamp(32px, 4vw, 48px)" }}>Yapay Zeka Araçları</p>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "clamp(12px, 2vw, 28px)" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "clamp(12px, 2vw, 28px)", maxWidth: "1520px", margin: "0 auto" }}>
             {PROJECTS.map((p, i) => {
               const seam = i === 1;
               return (
@@ -267,7 +267,7 @@ export default function LandingPage() {
                     position: "relative", overflow: "hidden", borderRadius: "32px",
                     background: "rgba(255,249,244,0.62)", boxShadow: "var(--shadow-panel)",
                     padding: "clamp(36px, 5vw, 80px) clamp(20px, 4vw, 60px)",
-                    display: "flex", flexWrap: seam ? "wrap-reverse" : "wrap",
+                    display: "flex", flexWrap: seam ? "wrap-reverse" : "wrap", justifyContent: "space-between",
                     gap: "48px clamp(32px, 5vw, 80px)", alignItems: "center",
                   }}
                 >
@@ -286,11 +286,11 @@ export default function LandingPage() {
                   {seam && <SeamSpecimen />}
 
                   <div style={{ position: "relative", flex: "1 1 360px", minWidth: 0, maxWidth: "540px" }}>
-                    <h3 className="italic-serif" style={{ marginBottom: "24px", fontSize: "clamp(80px, 11vw, 168px)", lineHeight: 0.86, letterSpacing: "-0.035em" }}>
+                    <h3 className="italic-serif" style={{ marginBottom: "24px", fontSize: "clamp(64px, 8.4vw, 132px)", lineHeight: 0.9, letterSpacing: "-0.035em" }}>
                       {p.name}
                       <span style={{ marginLeft: "0.5em", fontSize: "0.2em", letterSpacing: 0 }}>{p.version}</span>
                     </h3>
-                    <p style={{ marginBottom: "18px", fontSize: "17px", lineHeight: 1.7, color: "var(--body)" }}>{p.description}</p>
+                    <p style={{ marginBottom: "18px", fontSize: "16px", lineHeight: 1.7, color: "var(--body)" }}>{p.description}</p>
                     <p style={{ ...mono(12), lineHeight: 1.9, marginBottom: "28px" }}>{p.tags.join(" · ")}</p>
                     <Link
                       href={p.href}
@@ -315,7 +315,7 @@ export default function LandingPage() {
                 padding: "26px clamp(20px, 4vw, 60px)",
               }}
             >
-              <span className="italic-serif" style={{ fontSize: "40px", lineHeight: 1, color: "var(--muted)" }}>———</span>
+              <span className="italic-serif" style={{ fontSize: "34px", lineHeight: 1, color: "var(--muted)" }}>———</span>
               <span style={{ fontSize: "16px", color: "var(--body)" }}>Bu proje hakkında bilgi vermek için henüz erken.</span>
               <span style={{ ...mono(12), marginLeft: "auto" }}>geliştiriliyor</span>
             </Link>
@@ -324,10 +324,10 @@ export default function LandingPage() {
 
         {/* ── SAYILAR ── */}
         <section id="sayilar" style={{ position: "relative", padding: "clamp(80px, 9vw, 130px) var(--pad-x) clamp(90px, 10vw, 150px)" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "48px 0", maxWidth: "1280px", margin: "0 auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "48px 0", maxWidth: "1200px", margin: "0 auto" }}>
             {NUMBERS.map((n) => (
-              <div key={n.label} style={{ padding: "0 28px", borderLeft: "1px solid rgba(40,25,30,0.18)" }}>
-                <p className="serif" style={{ fontSize: "clamp(60px, 6vw, 96px)", lineHeight: 1 }}>
+              <div key={n.label} style={{ minWidth: 0, padding: "0 28px", borderLeft: "1px solid rgba(40,25,30,0.18)" }}>
+                <p className="serif" style={{ fontSize: "clamp(48px, 4.6vw, 80px)", lineHeight: 1 }}>
                   {n.value}<span style={{ fontStyle: "italic" }}>{n.unit}</span>
                 </p>
                 <p style={{ marginTop: "12px", fontSize: "15px", lineHeight: 1.5, color: "var(--body)" }}>{n.label}</p>
