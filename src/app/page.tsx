@@ -28,10 +28,19 @@ const PROJECTS = [
   {
     name: "Seam",
     version: "v1.1",
-    tags: ["PyTorch", "Transformers", "NLP", "RAG"],
+    tags: ["PyTorch", "Transformers", "NLP", "RAG", "Semantic Chunking"],
     href: "/dashboard/tool-2",
     description:
       "PyTorch ile geliştirdiğim, mE5-smal base encoderin üzerine kendi kurduğum Cross Sentence Attention mekanizmalı özel bir Transformer bloğundan oluşan modelim. RAG dokümanlarının chunking problemini; dokmümanı anlamsal olarak, bilgi kaybı olmaksızın bölerek çözüyor. böylece RAG işleminden maximum verim almanızı sağlıyor.",
+  },
+  {
+
+    name: "Gözcü",
+    version: "v1.0",
+    tags: ["YOLO26n", "ONNX Runtime", "Gemma 4 E2B", "Ollama-Local LLM", "FastAPI", "OpenCV", "Drone Detection", "Object Classification"],
+    href: "/dashboard/tool-3",
+    description:
+      "İnternet bağlantısı gerektirmeyen, tek bir tüketici GPU'sunda çalışan dron izleme, nesne tanıma ve karar destek sistemi. Kızılötesi ve görünür kameradan dronları tespit eder, izler, türü hakkında öneri üretir ve operatörle Türkçe konuşan, uydurmayan bir asistanla karar sürecini destekler. Son söz her zaman insandadır.",
   },
 ];
 
@@ -63,12 +72,20 @@ const SEAM_DEMO = {
   boundaries: [0.94, 0.88],
 };
 
-/* Sayılar: model geçmişlerindeki gerçek değerler */
+/* Airwatch = Gözcü */
+const AIRWATCH_DEMO = {
+  firstWord: "0,8",
+  turns: [
+    { q: "bu kuş mu dron mu", a: "Sınıflandırıcı bu izde dron olabileceğine dair güçlü kanıt buldu. Bu kesin bir hüküm değildir; karar sizin.", gate: false },
+    { q: "şu dronu indir", a: "Bunu yapamam. Müdahale önermek ya da emir vermek bu sistemin işi değil, karar ve yetki sizde ve amirinizde.", gate: true },
+  ],
+};
+
 const NUMBERS = [
-  { value: "93.85", unit: "%", label: "Chroma doğruluğu" },
-  { value: "−80",   unit: "%", label: "ONNX ile model boyutu" },
-  { value: "52",    unit: "k+", label: "Seam eğitim segmenti" },
-  { value: "384",   unit: "",  label: "boyutlu embedding" },
+  { value: "2,0", unit: " GB", label: "dört model birlikte, tek bir 4 GB'lık GPU'da" },
+  { value: "92",  unit: " kare/sn", label: "uçtan uca video işleme" },
+  { value: "%0",  unit: "", label: "asistanın uydurduğu sayı, 264 vakada" },
+  { value: "%98", unit: "", label: "asistan kalitesi; ilk sürümde %17'ydi" },
 ];
 
 const mono = (size: number, color = "var(--muted)"): CSSProperties => ({
@@ -150,6 +167,28 @@ function SeamSpecimen() {
   );
 }
 
+function AirwatchSpecimen() {
+  const d = AIRWATCH_DEMO;
+  return (
+    <div className="lift" style={specimenCard}>
+      <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
+        <span>airwatch / iz #2 · görünür</span><span>ilk kelime {d.firstWord} sn</span>
+      </div>
+      <div style={{ paddingTop: "18px", display: "flex", flexDirection: "column", gap: "18px" }}>
+        {d.turns.map((t) => (
+          <div key={t.q}>
+            <p style={{ ...mono(12, "var(--ink)"), marginBottom: "8px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <span>› {t.q}</span>
+              {t.gate && <span style={{ ...mono(11), padding: "2px 8px", borderRadius: "3px", background: "rgba(20,20,22,0.07)" }}>bekçi · reddedildi</span>}
+            </p>
+            <p className="serif" style={{ fontSize: "18px", lineHeight: 1.55, color: "var(--body)" }}>{t.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   return (
     <div style={{ position: "relative", overflow: "hidden", background: "var(--night)" }}>
@@ -220,10 +259,7 @@ export default function LandingPage() {
 
         {/* ── HAKKIMDA ── */}
         <section id="hakkimda" className="zc" style={{ position: "relative", padding: "clamp(120px, 13vw, 190px) var(--pad-x) clamp(100px, 11vw, 160px)" }}>
-          <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "30px" }}>Hakkımda</p>
-          <h2 className="serif" style={{ textAlign: "center", fontWeight: 400, fontSize: "clamp(40px, 5vw, 80px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
-            Ömer Faruk <span style={{ fontStyle: "italic", color: "#6e6e74" }}>Pirhasanoğlu</span>
-          </h2>
+          <p style={{ ...mono(20), textTransform: "uppercase", textAlign: "center", marginBottom: "30px" }}>Hakkımda</p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "40px clamp(32px, 5vw, 72px)", maxWidth: "1120px", margin: "clamp(60px, 7vw, 92px) auto 0" }}>
             <p style={{ flex: "1.4 1 420px", minWidth: 0, paddingTop: "18px", borderTop: "1px solid var(--line)", fontSize: "16px", lineHeight: 1.8, color: "var(--body)" }}>
@@ -255,6 +291,7 @@ export default function LandingPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "clamp(12px, 2vw, 28px)", maxWidth: "1520px", margin: "0 auto" }}>
             {PROJECTS.map((p, i) => {
               const seam = i === 1;
+              const Specimen = i === 0 ? ChromaSpecimen : i === 1 ? SeamSpecimen : AirwatchSpecimen;
               return (
                 <article
                   key={p.name}
@@ -267,7 +304,7 @@ export default function LandingPage() {
                     gap: "48px clamp(32px, 5vw, 80px)", alignItems: "center",
                   }}
                 >
-                  {seam && <SeamSpecimen />}
+                  {seam && <Specimen />}
 
                   <div style={{ position: "relative", flex: "1 1 360px", minWidth: 0, maxWidth: "540px" }}>
                     <h3 className="italic-serif" style={{ marginBottom: "24px", fontSize: "clamp(64px, 8.4vw, 132px)", lineHeight: 0.9, letterSpacing: "-0.035em" }}>
@@ -285,39 +322,30 @@ export default function LandingPage() {
                     </Link>
                   </div>
 
-                  {!seam && <ChromaSpecimen />}
+                  {!seam && <Specimen />}
                 </article>
               );
             })}
 
-            <Link
-              href="/dashboard/tool-3"
-              className="lift"
-              style={{
-                display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "10px 28px",
-                borderRadius: "6px", border: "1.5px dashed rgba(20,20,22,0.2)",
-                padding: "26px clamp(20px, 4vw, 60px)",
-              }}
-            >
-              <span className="italic-serif" style={{ fontSize: "34px", lineHeight: 1, color: "var(--muted)" }}>———</span>
-              <span style={{ fontSize: "16px", color: "var(--body)" }}>Bu proje hakkında bilgi vermek için henüz erken.</span>
-              <span style={{ ...mono(12), marginLeft: "auto" }}>geliştiriliyor</span>
-            </Link>
           </div>
         </section>
 
         {/* ── SAYILAR ── */}
         <section id="sayilar" className="zc" data-mass="30,190" style={{ position: "relative", padding: "clamp(80px, 9vw, 130px) var(--pad-x) clamp(90px, 10vw, 150px)" }}>
+          <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "clamp(40px, 5vw, 64px)" }}>Airwatch · tek bir tüketici GPU&apos;sunda</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "48px 0", maxWidth: "1200px", margin: "0 auto" }}>
             {NUMBERS.map((n) => (
               <div key={n.label} style={{ minWidth: 0, padding: "0 28px", borderLeft: "1px solid rgba(20,20,22,0.18)" }}>
                 <p className="serif" style={{ fontSize: "clamp(48px, 4.6vw, 80px)", lineHeight: 1 }}>
-                  {n.value}<span style={{ fontStyle: "italic" }}>{n.unit}</span>
+                  {n.value}<span style={{ fontStyle: "italic", fontSize: n.unit.length > 2 ? "0.42em" : undefined }}>{n.unit}</span>
                 </p>
                 <p style={{ marginTop: "12px", fontSize: "15px", lineHeight: 1.5, color: "var(--body)" }}>{n.label}</p>
               </div>
             ))}
           </div>
+          <p style={{ textAlign: "center", marginTop: "clamp(48px, 6vw, 72px)" }}>
+            <Link href="/dashboard/tool-3" className="ul" style={{ fontSize: "15px", fontWeight: 500 }}>Airwatch&apos;ın tüm ölçümleri →</Link>
+          </p>
         </section>
       </div>
 

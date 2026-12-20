@@ -109,13 +109,26 @@ export default function DashboardPage() {
           </div>
         </Link>
 
-        {/* Yakında */}
-        <Link href="/dashboard/tool-3" className="card" data-mass="16,170" style={{ ...card, background: "rgba(255,255,255,0.18)", boxShadow: "none", border: "1.5px dashed rgba(20,20,22,0.24)" }}>
-          <div style={{ height: "168px" }} />
+        <Link href="/dashboard/tool-3" className="card" data-mass="34,190" style={card}>
+          <div aria-hidden="true" style={preview}>
+            <div style={{ padding: "14px 18px", borderRadius: "4px", background: "#1c1c1f", color: "#e8e7e3", border: "1px solid rgba(20,20,22,0.2)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.6)" }}>
+              <p style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: "0.04em", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
+                İZ #2 <span style={{ fontSize: "10px", padding: "1px 6px", borderRadius: "2px", background: "rgba(255,255,255,0.14)" }}>AKTİF</span>
+              </p>
+              <p style={{ fontSize: "13px", lineHeight: 1.5, color: "rgba(232,231,227,0.8)" }}>görünür · 18,1 sn · merkez bölgesinde, sağa gidiyor · güven 0,77 · dikkat yüksek</p>
+            </div>
+          </div>
           <div style={body}>
-            <p style={{ ...nameStyle, color: "var(--muted)" }}>———</p>
-            <p style={descStyle}>Bu proje hakkında bilgi vermek için henüz erken.</p>
-            <p style={{ ...techStyle, marginTop: "auto" }}>geliştiriliyor</p>
+            <p style={nameStyle}>Gözcü<span style={{ marginLeft: "8px", fontSize: "16px" }}>v1.0</span></p>
+            <p style={descStyle}>
+              İnternet bağlantısı gerektirmeyen, tek bir tüketici GPU&apos;sunda çalışan dron izleme, nesne tanıma ve karar destek sistemim.
+              Operatörle Türkçe konuşan, uydurmayan bir yerel LLM asistanla karar sürecini destekler. Son söz her zaman insandadır. LLM olarak
+              Gemma4-E2B modelini Q4_K_M seviyesinde kuantize edip entegre ettim. Ardından kullanışlı bir asistan dil modeli olabilmesi için toollar
+              geliştirdim. Nesne tespiti yapan modellerin çıktılarını açıklıyor, siz yokken de hava sahasını izleyip döndüğünüzde neler olduğunu
+              anlatıyor. Tespit edilen bir objenin ne olabileceğini, daha önce görülüp görülmediğini ve ne yönde hareket ettiğini raporluyor.
+            </p>
+            <p style={techStyle}>YOLO26n · ONNX Runtime · Detection · Classification<br />Gemma4-E2B · Ollama · FastAPI</p>
+            <span className="go" style={goStyle}>İncele <span>→</span></span>
           </div>
         </Link>
       </div>

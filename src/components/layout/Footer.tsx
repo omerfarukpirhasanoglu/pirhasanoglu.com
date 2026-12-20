@@ -82,7 +82,7 @@ export default function Footer() {
           color: "rgba(255,255,255,0.82)",
         }}
       >
-        <span>© {year} · AI & Sistem Mimarisi</span>
+        <span>© {year} · Ömer Faruk Pirhasanoğlu</span>
       </div>
     </footer>
   );

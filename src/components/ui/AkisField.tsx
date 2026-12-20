@@ -80,12 +80,20 @@ export default function AkisField({ scroll }: { scroll?: string }) {
       measure();
     };
 
-    // koyu bölümde halkalar açık tona geçer
-    const toneAt = (y: number) => {
-      if (!dark) return 0;
-      const a = dark.top + dark.h * 0.26, b = dark.top + dark.h * 0.48;
-      const k = y <= a ? 0 : y >= b ? 1 : (y - a) / (b - a);
-      return k * k * (3 - 2 * k);
+    // zeminin parlaklığı (0 siyah, 1 beyaz). Koyu bölümde --dusk gradyanının duraklarını izler.
+    // Halkalar bu değere göre renk alır: açık zeminde mürekkep, koyu zeminde açık gri;
+    // zemin orta griye yaklaşınca soluklaşıp kaybolur, böylece geçişte şerit oluşmaz.
+    const DUSK = [[0, 0.848], [0.16, 0.722], [0.32, 0.54], [0.5, 0.306], [0.68, 0.15], [0.86, 0.08], [1, 0.08]];
+    const groundAt = (y: number) => {
+      if (!dark || y <= dark.top) return 0.88;
+      const f = Math.min(1, (y - dark.top) / dark.h);
+      for (let k = 1; k < DUSK.length; k++) {
+        if (f <= DUSK[k][0]) {
+          const [f0, l0] = DUSK[k - 1], [f1, l1] = DUSK[k];
+          return l0 + ((l1 - l0) * (f - f0)) / (f1 - f0);
+        }
+      }
+      return 0.08;
     };
 
     const draw = (dt: number) => {
@@ -105,7 +113,7 @@ export default function AkisField({ scroll }: { scroll?: string }) {
       const f0 = chain[0], KL = CHAIN - 1;
       for (let r = 0; r < CR; r++) {
         const y = r * CELL + sy;
-        TN[r] = toneAt(y);
+        TN[r] = groundAt(y);
         for (let c = 0; c < CC; c++) {
           const i = r * CC + c, x = c * CELL + sx;
           // içeriğin alanı
@@ -145,7 +153,7 @@ export default function AkisField({ scroll }: { scroll?: string }) {
       const first = (x: number) => { let lo = 0, hi = NL; while (lo < hi) { const m = (lo + hi) >> 1; if (vs[m] < x) lo = m + 1; else hi = m; } return lo; };
       const put = (key: number, x1: number, y1: number, x2: number, y2: number) => { (buckets[key] || (buckets[key] = [])).push(x1, y1, x2, y2); };
       for (let r = 0; r < CR - 1; r++) {
-        const y0 = r * CELL, y1 = y0 + CELL, ti = Math.round(TN[r] * 3);
+        const y0 = r * CELL, y1 = y0 + CELL, ti = Math.round(TN[r] * 31);
         for (let c = 0; c < CC - 1; c++) {
           const i = r * CC + c;
           const a = S[i], b = S[i + 1], cc = S[i + CC + 1], d = S[i + CC];
@@ -177,8 +185,12 @@ export default function AkisField({ scroll }: { scroll?: string }) {
       for (let key = 0; key < buckets.length; key++) {
         const s = buckets[key];
         if (!s || !s.length) continue;
-        const ai = key & 15, wide = (key >> 4) & 1, tn = (key >> 5) / 3;
-        ctx.strokeStyle = `rgba(${(20 + 205 * tn) | 0},${(20 + 204 * tn) | 0},${(22 + 198 * tn) | 0},${(((ai + 0.5) / 16) * 0.9).toFixed(3)})`;
+        const ai = key & 15, wide = (key >> 4) & 1, ground = (key >> 5) / 31;
+        const lightGround = ground >= 0.5;
+        const c = Math.min(1, Math.abs(ground - 0.5) / 0.3), fade = c * c * (3 - 2 * c);
+        const alpha = ((ai + 0.5) / 16) * 0.9 * fade;
+        if (alpha < 0.01) continue;
+        ctx.strokeStyle = lightGround ? `rgba(20,20,22,${alpha.toFixed(3)})` : `rgba(225,224,220,${alpha.toFixed(3)})`;
         ctx.lineWidth = wide ? 1.35 : 0.85;
         ctx.beginPath();
         for (let q = 0; q < s.length; q += 4) { ctx.moveTo(s[q], s[q + 1]); ctx.lineTo(s[q + 2], s[q + 3]); }
