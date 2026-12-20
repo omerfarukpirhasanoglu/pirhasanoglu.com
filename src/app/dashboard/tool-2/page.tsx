@@ -62,7 +62,7 @@ function ChunkCard({ chunk, boundary, isLast }: { chunk: ChunkInfo; boundary?: B
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "10px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <span style={{ ...label, color: "var(--accent)" }}>Chunk {chunk.index + 1}</span>
-            <span className="mono" style={{ fontSize: "11px", padding: "3px 9px", borderRadius: "999px", background: "#f8f3ef", color: "var(--muted)" }}>
+            <span className="mono" style={{ fontSize: "11px", padding: "3px 9px", borderRadius: "3px", background: "#f1f1ef", color: "var(--muted)" }}>
               {chunk.n_sentences} cümle
             </span>
           </div>
@@ -77,12 +77,12 @@ function ChunkCard({ chunk, boundary, isLast }: { chunk: ChunkInfo; boundary?: B
 
       {!isLast && boundary && (
         <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px 0", color: "var(--accent)" }}>
-          <span style={{ flex: 1, borderTop: `1px dashed rgba(200,16,93,${0.25 + prob * 0.6})` }} />
+          <span style={{ flex: 1, borderTop: `1px dashed rgba(20,20,22,${0.25 + prob * 0.6})` }} />
           <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
             <Scissors style={{ width: "13px", height: "13px", opacity: 0.35 + prob * 0.65 }} />
             <span className="mono" style={{ fontSize: "12px" }}>{probPercent}%</span>
           </span>
-          <span style={{ flex: 1, borderTop: `1px dashed rgba(200,16,93,${0.25 + prob * 0.6})` }} />
+          <span style={{ flex: 1, borderTop: `1px dashed rgba(20,20,22,${0.25 + prob * 0.6})` }} />
         </div>
       )}
     </div>
@@ -107,17 +107,17 @@ function ResultPanel({ result }: { result: ChunkResponse }) {
     result.boundaries.find(b => { const c = result.chunks[chunkIndex]; return b.position === c?.end_sent; });
 
   return (
-    <section style={resultCard}>
+    <section data-mass="40,260" style={resultCard}>
 
       {/* Header */}
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingBottom: "20px", borderBottom: "1px solid rgba(23,20,42,0.08)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingBottom: "20px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
           <span className="italic-serif" style={{ fontSize: "clamp(32px, 3.4vw, 44px)", lineHeight: 1 }}>
             {result.n_chunks} anlamsal chunk
           </span>
           <div style={{ display: "flex", gap: "5px" }}>
             {result.boundaries.map((b, i) => (
-              <div key={i} style={{ width: "7px", height: "7px", borderRadius: "50%", background: `rgba(200,16,93,${0.15 + b.probability * 0.75})` }} title={`%${Math.round(b.probability * 100)}`} />
+              <div key={i} style={{ width: "7px", height: "7px", borderRadius: "50%", background: `rgba(20,20,22,${0.15 + b.probability * 0.75})` }} title={`%${Math.round(b.probability * 100)}`} />
             ))}
           </div>
         </div>
@@ -141,7 +141,7 @@ function ResultPanel({ result }: { result: ChunkResponse }) {
           <ChunkCard key={chunk.index} chunk={chunk} boundary={getBoundary(i)} isLast={i === result.chunks.length - 1} />
         ))}
       </div>
-      <p className="mono" style={{ marginTop: "26px", paddingTop: "16px", borderTop: "1px solid rgba(23,20,42,0.08)", fontSize: "12px", color: "var(--muted)" }}>
+      <p className="mono" style={{ marginTop: "26px", paddingTop: "16px", borderTop: "1px solid rgba(20,20,22,0.08)", fontSize: "12px", color: "var(--muted)" }}>
         mE5-small + Custom Transformer · Seam v1.1
       </p>
     </section>
@@ -199,10 +199,10 @@ export default function SeamPage() {
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
     flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
-    minHeight: "44px", borderRadius: "999px", border: "none", cursor: "pointer",
+    minHeight: "44px", borderRadius: "3px", border: "none", cursor: "pointer",
     fontSize: "14px", fontWeight: active ? 500 : 400,
     background: active ? "#ffffff" : "transparent",
-    boxShadow: active ? "0 6px 20px -12px rgba(60,30,20,0.35)" : "none",
+    boxShadow: active ? "0 6px 20px -12px rgba(20,20,22,0.35)" : "none",
     color: active ? "var(--ink)" : "var(--muted)",
     transition: "all 0.2s",
   });
@@ -232,7 +232,7 @@ export default function SeamPage() {
       )}
 
       {/* Tab */}
-      <div role="tablist" style={{ display: "flex", maxWidth: "360px", background: "rgba(255,255,255,0.45)", borderRadius: "999px", padding: "4px", gap: "4px", marginBottom: "24px" }}>
+      <div role="tablist" style={{ display: "flex", maxWidth: "360px", background: "rgba(255,255,255,0.45)", borderRadius: "3px", padding: "4px", gap: "4px", marginBottom: "24px" }}>
         {(["file", "text"] as const).map(m => (
           <button
             key={m}
@@ -273,9 +273,9 @@ export default function SeamPage() {
               placeholder="Metni buraya yapıştırın…" rows={10}
               aria-label="Metin"
               style={{
-                width: "100%", resize: "none", borderRadius: "24px", padding: "24px 26px 40px",
+                width: "100%", resize: "none", borderRadius: "6px", padding: "24px 26px 40px",
                 fontFamily: "var(--font-display)", fontSize: "18px", lineHeight: 1.65, color: "var(--body)",
-                background: "rgba(255,255,255,0.7)", border: `1px solid ${isOverLimit ? "rgba(200,50,50,0.4)" : "rgba(40,25,30,0.1)"}`,
+                background: "rgba(255,255,255,0.7)", border: `1px solid ${isOverLimit ? "rgba(200,50,50,0.4)" : "rgba(20,20,22,0.1)"}`,
                 boxShadow: "var(--shadow-card)", outline: "none",
               }}
             />
@@ -307,6 +307,7 @@ export default function SeamPage() {
               role="button"
               tabIndex={0}
               className="drop"
+              data-mass="30,180"
               onClick={() => fileInputRef.current?.click()}
               onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInputRef.current?.click(); } }}
               onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
@@ -314,12 +315,12 @@ export default function SeamPage() {
               onDrop={e => { e.preventDefault(); setIsDragging(false); const f = e.dataTransfer.files?.[0]; if (f && (f.name.endsWith(".pdf") || f.name.endsWith(".docx"))) { setFile(f); setFileResult(null); setError(null); } }}
               style={{
                 flex: "1 1 460px", minWidth: 0, display: "flex", alignItems: "center", gap: "22px",
-                minHeight: "148px", padding: "24px 28px", borderRadius: "24px", cursor: "pointer",
-                border: `1.5px dashed ${isDragging ? "rgba(200,16,93,0.55)" : file ? "rgba(200,16,93,0.3)" : "rgba(40,25,30,0.22)"}`,
+                minHeight: "148px", padding: "24px 28px", borderRadius: "6px", cursor: "pointer",
+                border: `1.5px dashed ${isDragging ? "rgba(20,20,22,0.55)" : file ? "rgba(20,20,22,0.3)" : "rgba(20,20,22,0.22)"}`,
                 background: isDragging ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.42)",
               }}
             >
-              <span style={{ width: "72px", height: "72px", flexShrink: 0, borderRadius: "18px", background: "rgba(255,255,255,0.85)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ width: "72px", height: "72px", flexShrink: 0, borderRadius: "4px", background: "rgba(255,255,255,0.85)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {file
                   ? <FileText style={{ width: "28px", height: "28px", color: "var(--accent)" }} />
                   : <Upload style={{ width: "26px", height: "26px", color: "var(--muted)" }} />}
@@ -356,7 +357,7 @@ export default function SeamPage() {
 
           {fileResult && (
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "14px", padding: "20px 26px", borderRadius: "20px", background: "linear-gradient(135deg, rgba(255,235,222,0.9), rgba(255,232,242,0.9))" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "14px", padding: "20px 26px", borderRadius: "4px", background: "#f1f1ef", border: "1px solid rgba(20,20,22,0.06)" }}>
                 <div>
                   <p style={{ ...label, color: "var(--accent)", marginBottom: "4px" }}>RAG İÇİN HAZIR</p>
                   <p className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>{fileResult.n_chunks} chunk · {fileResult.n_sentences} cümle · 384-dim embedding</p>

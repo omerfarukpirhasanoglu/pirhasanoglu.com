@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import Footer from "@/src/components/layout/Footer";
-import Bloom from "@/src/components/ui/Bloom";
+import AkisField from "@/src/components/ui/AkisField";
 
 const GITHUB = "https://github.com/omerfarukpirhasanoglu";
 
@@ -88,16 +88,17 @@ const specimenCard: CSSProperties = {
   flex: "1 1 460px",
   minWidth: 0,
   maxWidth: "640px",
-  borderRadius: "22px",
+  borderRadius: "4px",
   background: "#ffffff",
+  border: "1px solid rgba(20,20,22,0.08)",
   padding: "clamp(20px, 2.4vw, 30px)",
 };
 
 function ChromaSpecimen() {
   const d = CHROMA_DEMO;
   return (
-    <div className="lift" style={{ ...specimenCard, boxShadow: "0 30px 80px -40px rgba(120,50,30,0.45)" }}>
-      <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(23,20,42,0.08)" }}>
+    <div className="lift" style={{ ...specimenCard, boxShadow: "0 30px 80px -40px rgba(20,20,22,0.45)" }}>
+      <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
         <span>chroma / analiz</span><span>{d.ms} ms</span>
       </div>
       <div style={{ height: "10px", display: "flex", borderRadius: "5px", overflow: "hidden", margin: "20px 0 22px" }}>
@@ -107,17 +108,17 @@ function ChromaSpecimen() {
         <div style={{ flex: "1 1 200px" }}>
           <p style={{ ...mono(11), textTransform: "uppercase", marginBottom: "6px" }}>Stil Tahmini</p>
           <p className="italic-serif" style={{ fontSize: "46px", lineHeight: 1 }}>{d.style}</p>
-          <p style={{ ...mono(12, "#3e3646"), marginTop: "6px" }}>%{d.confidence} güven</p>
+          <p style={{ ...mono(12, "#3a3a40"), marginTop: "6px" }}>%{d.confidence} güven</p>
         </div>
         <div style={{ flex: "1 1 160px" }}>
           <p style={{ ...mono(11), textTransform: "uppercase", marginBottom: "6px" }}>Uyum Skoru</p>
           <p className="italic-serif" style={{ fontSize: "46px", lineHeight: 1 }}>
-            {d.score}<span style={{ ...mono(13, "#3e3646"), fontStyle: "normal" }}> / 100</span>
+            {d.score}<span style={{ ...mono(13, "#3a3a40"), fontStyle: "normal" }}> / 100</span>
           </p>
-          <p style={{ ...mono(12, "#3e3646"), marginTop: "6px" }}>{d.harmony}</p>
+          <p style={{ ...mono(12, "#3a3a40"), marginTop: "6px" }}>{d.harmony}</p>
         </div>
       </div>
-      <p className="italic-serif" style={{ marginTop: "22px", paddingTop: "18px", borderTop: "1px solid rgba(23,20,42,0.08)", fontSize: "18px", lineHeight: 1.5, color: "var(--body)" }}>
+      <p className="italic-serif" style={{ marginTop: "22px", paddingTop: "18px", borderTop: "1px solid rgba(20,20,22,0.08)", fontSize: "18px", lineHeight: 1.5, color: "var(--body)" }}>
         {d.comment}<span className="caret" />
       </p>
     </div>
@@ -127,8 +128,8 @@ function ChromaSpecimen() {
 function SeamSpecimen() {
   const d = SEAM_DEMO;
   return (
-    <div className="lift" style={{ ...specimenCard, boxShadow: "0 30px 80px -40px rgba(60,50,90,0.4)" }}>
-      <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(23,20,42,0.08)" }}>
+    <div className="lift" style={{ ...specimenCard, boxShadow: "0 30px 80px -40px rgba(20,20,22,0.4)" }}>
+      <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
         <span>seam / {d.chunks.length} chunk · TR</span><span>{d.ms} ms</span>
       </div>
       <div style={{ paddingTop: "18px" }}>
@@ -153,28 +154,20 @@ export default function LandingPage() {
   return (
     <div style={{ position: "relative", overflow: "hidden", background: "var(--night)" }}>
       <div className="grain" />
+      <AkisField />
 
       {/* ── GÜNDÜZDEN AKŞAMA: tek kesintisiz zemin ── */}
       <div style={{ position: "relative", background: "var(--day-sky)" }}>
 
         {/* ── HERO ── */}
-        <header style={{ position: "relative", minHeight: "100svh", display: "flex", flexDirection: "column", padding: "0 var(--pad-x) 30px" }}>
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute", inset: 0, pointerEvents: "none",
-              background:
-                "radial-gradient(ellipse 60% 55% at 50% 54%, rgba(255,240,228,0.95) 0%, rgba(255,240,228,0) 70%), radial-gradient(ellipse 50% 40% at 0% 0%, rgba(200,214,240,0.7) 0%, rgba(200,214,240,0) 70%), radial-gradient(ellipse 50% 40% at 100% 0%, rgba(200,214,240,0.7) 0%, rgba(200,214,240,0) 70%)",
-            }}
-          />
-          <Bloom
-            style={{
-              position: "absolute", left: "50%", top: "52%",
-              width: "clamp(640px, 92vw, 1180px)", aspectRatio: "1 / 1",
-              transform: "translate(-50%, -50%)",
-            }}
-          />
-
+        <header
+          className="zc"
+          style={{
+            position: "relative", minHeight: "100svh", display: "flex", flexDirection: "column", padding: "0 var(--pad-x) 30px",
+            background:
+              "radial-gradient(ellipse 60% 55% at 50% 54%, rgba(250,250,248,0.95) 0%, rgba(250,250,248,0) 70%), radial-gradient(ellipse 50% 40% at 0% 0%, rgba(196,199,204,0.7) 0%, rgba(196,199,204,0) 70%), radial-gradient(ellipse 50% 40% at 100% 0%, rgba(196,199,204,0.7) 0%, rgba(196,199,204,0) 70%)",
+          }}
+        >
           <nav style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", flexWrap: "wrap", padding: "26px 0" }}>
             <Link href="/" style={{ fontSize: "17px", fontWeight: 500 }}>Ömer Faruk Pirhasanoğlu</Link>
             <div className="hide-sm" style={{ display: "flex", gap: "clamp(18px, 3vw, 40px)", fontSize: "15px" }}>
@@ -187,7 +180,7 @@ export default function LandingPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 22px", borderRadius: "999px", background: "#ffffff", fontSize: "15px", fontWeight: 500 }}
+              style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 22px", borderRadius: "3px", background: "var(--ink)", color: "#ffffff", fontSize: "15px", fontWeight: 500 }}
             >
               GitHub ↗
             </Link>
@@ -196,20 +189,22 @@ export default function LandingPage() {
           <div style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "5vh 0" }}>
             <p
               className="reveal reveal-1"
-              style={{ marginBottom: "20px", fontSize: "clamp(13px, 1.2vw, 16px)", fontWeight: 500, letterSpacing: "0.16em", color: "#ffffff", textShadow: "0 1px 20px rgba(170,60,30,0.4)" }}
+              style={{ marginBottom: "20px", fontSize: "clamp(13px, 1.2vw, 16px)", fontWeight: 500, letterSpacing: "0.16em", color: "var(--ink)" }}
             >
               DEEP LEARNING · COMPUTER VISION · NLP  · AGENTIC AI
             </p>
             <h1
               className="italic-serif reveal reveal-2"
-              style={{ fontSize: "clamp(54px, 8.4vw, 144px)", lineHeight: 0.94, letterSpacing: "-0.03em", color: "#ffffff", textShadow: "0 2px 36px rgba(170,60,30,0.32)" }}
+              data-mass="62,200"
+              data-home=""
+              style={{ fontSize: "clamp(54px, 8.4vw, 144px)", lineHeight: 0.94, letterSpacing: "-0.03em", color: "var(--ink)" }}
             >
               &quot;Attention&quot; is all<br />you need.
             </h1>
             <Link
               href="/dashboard"
               className="btn reveal reveal-3"
-              style={{ marginTop: "40px", display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 30px", borderRadius: "999px", background: "#ffffff", fontSize: "16px", fontWeight: 500 }}
+              style={{ marginTop: "40px", display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 30px", borderRadius: "3px", background: "var(--ink)", color: "#ffffff", fontSize: "16px", fontWeight: 500 }}
             >
               Projeleri Keşfet
             </Link>
@@ -219,15 +214,15 @@ export default function LandingPage() {
             <p style={{ maxWidth: "400px", fontSize: "16px", lineHeight: 1.6, color: "var(--body)" }}>
               Derin öğrenmenin veriyi anlama gücünü, LLM&apos;lerin bağlamsal yorumlama yetenekleriyle birleştiriyorum.
             </p>
-            <p style={mono(12, "#3e3646")}>Proje Vitrini · 2026</p>
+            <p style={mono(12, "#3a3a40")}>Proje Vitrini · 2026</p>
           </div>
         </header>
 
         {/* ── HAKKIMDA ── */}
-        <section id="hakkimda" style={{ position: "relative", padding: "clamp(120px, 13vw, 190px) var(--pad-x) clamp(100px, 11vw, 160px)" }}>
+        <section id="hakkimda" className="zc" style={{ position: "relative", padding: "clamp(120px, 13vw, 190px) var(--pad-x) clamp(100px, 11vw, 160px)" }}>
           <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "30px" }}>Hakkımda</p>
           <h2 className="serif" style={{ textAlign: "center", fontWeight: 400, fontSize: "clamp(40px, 5vw, 80px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
-            Ömer Faruk <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Pirhasanoğlu</span>
+            Ömer Faruk <span style={{ fontStyle: "italic", color: "#6e6e74" }}>Pirhasanoğlu</span>
           </h2>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "40px clamp(32px, 5vw, 72px)", maxWidth: "1120px", margin: "clamp(60px, 7vw, 92px) auto 0" }}>
@@ -254,7 +249,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── YAPAY ZEKA ARAÇLARI ── */}
-        <section id="modeller" style={{ position: "relative", padding: "0 clamp(12px, 2vw, 28px) clamp(80px, 9vw, 120px)" }}>
+        <section id="modeller" className="zc" style={{ position: "relative", padding: "0 clamp(12px, 2vw, 28px) clamp(80px, 9vw, 120px)" }}>
           <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "clamp(32px, 4vw, 48px)" }}>Yapay Zeka Araçları</p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "clamp(12px, 2vw, 28px)", maxWidth: "1520px", margin: "0 auto" }}>
@@ -263,26 +258,15 @@ export default function LandingPage() {
               return (
                 <article
                   key={p.name}
+                  data-mass="40,210"
                   style={{
-                    position: "relative", overflow: "hidden", borderRadius: "32px",
-                    background: "rgba(255,249,244,0.62)", boxShadow: "var(--shadow-panel)",
+                    position: "relative", overflow: "hidden", borderRadius: "6px",
+                    background: "rgba(255,255,255,0.58)", border: "1px solid rgba(20,20,22,0.07)", boxShadow: "var(--shadow-panel)",
                     padding: "clamp(36px, 5vw, 80px) clamp(20px, 4vw, 60px)",
                     display: "flex", flexWrap: seam ? "wrap-reverse" : "wrap", justifyContent: "space-between",
                     gap: "48px clamp(32px, 5vw, 80px)", alignItems: "center",
                   }}
                 >
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: "absolute", top: seam ? "-20%" : "-30%", width: "70%", height: "130%",
-                      ...(seam ? { right: "-10%" } : { left: "-8%" }),
-                      borderRadius: "50%", filter: "blur(80px)", pointerEvents: "none",
-                      background: seam
-                        ? "radial-gradient(circle at 50% 45%, rgba(110,160,255,0.62), transparent 62%), radial-gradient(circle at 35% 65%, rgba(255,175,140,0.4), transparent 60%)"
-                        : "radial-gradient(circle at 40% 50%, rgba(255,128,70,0.5), transparent 62%), radial-gradient(circle at 65% 60%, rgba(255,120,180,0.42), transparent 60%)",
-                    }}
-                  />
-
                   {seam && <SeamSpecimen />}
 
                   <div style={{ position: "relative", flex: "1 1 360px", minWidth: 0, maxWidth: "540px" }}>
@@ -295,7 +279,7 @@ export default function LandingPage() {
                     <Link
                       href={p.href}
                       className="btn"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", padding: "0 26px", borderRadius: "999px", background: "#1e1a22", color: "#ffffff", fontSize: "15px", fontWeight: 500 }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", padding: "0 26px", borderRadius: "3px", background: "var(--ink)", color: "#ffffff", fontSize: "15px", fontWeight: 500 }}
                     >
                       İncele <span>→</span>
                     </Link>
@@ -311,7 +295,7 @@ export default function LandingPage() {
               className="lift"
               style={{
                 display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "10px 28px",
-                borderRadius: "24px", border: "1.5px dashed rgba(40,25,30,0.2)",
+                borderRadius: "6px", border: "1.5px dashed rgba(20,20,22,0.2)",
                 padding: "26px clamp(20px, 4vw, 60px)",
               }}
             >
@@ -323,10 +307,10 @@ export default function LandingPage() {
         </section>
 
         {/* ── SAYILAR ── */}
-        <section id="sayilar" style={{ position: "relative", padding: "clamp(80px, 9vw, 130px) var(--pad-x) clamp(90px, 10vw, 150px)" }}>
+        <section id="sayilar" className="zc" data-mass="30,190" style={{ position: "relative", padding: "clamp(80px, 9vw, 130px) var(--pad-x) clamp(90px, 10vw, 150px)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "48px 0", maxWidth: "1200px", margin: "0 auto" }}>
             {NUMBERS.map((n) => (
-              <div key={n.label} style={{ minWidth: 0, padding: "0 28px", borderLeft: "1px solid rgba(40,25,30,0.18)" }}>
+              <div key={n.label} style={{ minWidth: 0, padding: "0 28px", borderLeft: "1px solid rgba(20,20,22,0.18)" }}>
                 <p className="serif" style={{ fontSize: "clamp(48px, 4.6vw, 80px)", lineHeight: 1 }}>
                   {n.value}<span style={{ fontStyle: "italic" }}>{n.unit}</span>
                 </p>

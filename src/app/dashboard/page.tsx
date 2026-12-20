@@ -6,23 +6,11 @@ const card: CSSProperties = {
   overflow: "hidden",
   display: "flex",
   flexDirection: "column",
-  borderRadius: "26px",
-  background: "#fffaf6",
+  borderRadius: "6px",
+  background: "rgba(255,255,255,0.82)",
+  border: "1px solid rgba(20,20,22,0.08)",
   boxShadow: "var(--shadow-card)",
 };
-
-/* Kartın üst gradyanı aşağı doğru beyaza erir: arada çizgi yok */
-const glow = (background: string): CSSProperties => ({
-  position: "absolute",
-  left: 0,
-  right: 0,
-  top: 0,
-  height: "300px",
-  pointerEvents: "none",
-  background,
-  WebkitMaskImage: "linear-gradient(180deg, #000 35%, transparent 100%)",
-  maskImage: "linear-gradient(180deg, #000 35%, transparent 100%)",
-});
 
 const preview: CSSProperties = {
   position: "relative",
@@ -53,8 +41,8 @@ const goStyle: CSSProperties = {
   gap: "10px",
   minHeight: "46px",
   padding: "0 22px",
-  borderRadius: "999px",
-  background: "#1e1a22",
+  borderRadius: "3px",
+  background: "var(--ink)",
   color: "#ffffff",
   fontSize: "15px",
   fontWeight: 500,
@@ -63,17 +51,16 @@ const goStyle: CSSProperties = {
 export default function DashboardPage() {
   return (
     <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "clamp(56px, 7vw, 96px) var(--pad-x) 88px" }}>
-      <h1 className="italic-serif" style={{ fontSize: "clamp(46px, 5vw, 76px)", lineHeight: 0.95, letterSpacing: "-0.03em" }}>
+      <h1 className="italic-serif" data-mass="48,200" data-home="" style={{ fontSize: "clamp(46px, 5vw, 76px)", lineHeight: 0.95, letterSpacing: "-0.03em" }}>
         Geliştirdiğim Modeller
       </h1>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "24px", marginTop: "clamp(44px, 5vw, 68px)" }}>
 
         {/* Chroma */}
-        <Link href="/dashboard/tool-1" className="card" style={card}>
-          <div aria-hidden="true" style={glow("radial-gradient(ellipse 60% 70% at 32% 30%, rgba(255,120,60,0.5), rgba(255,120,60,0) 70%), radial-gradient(ellipse 60% 70% at 72% 20%, rgba(255,135,185,0.45), rgba(255,135,185,0) 70%)")} />
+        <Link href="/dashboard/tool-1" className="card" data-mass="34,190" style={card}>
           <div aria-hidden="true" style={preview}>
-            <div style={{ padding: "16px 18px", borderRadius: "16px", background: "#ffffff", boxShadow: "0 16px 40px -24px rgba(120,50,30,0.5)" }}>
+            <div style={{ padding: "16px 18px", borderRadius: "4px", background: "#ffffff", border: "1px solid rgba(20,20,22,0.08)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.5)" }}>
               <div style={{ height: "8px", display: "flex", borderRadius: "4px", overflow: "hidden", marginBottom: "12px" }}>
                 <div style={{ flex: 34, background: "#1f2a44" }} />
                 <div style={{ flex: 27, background: "#e9e1d3" }} />
@@ -83,7 +70,7 @@ export default function DashboardPage() {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <span className="italic-serif" style={{ fontSize: "30px", lineHeight: 1 }}>Minimal</span>
-                <span className="mono" style={{ fontSize: "12px", color: "#3e3646" }}>84 / 100</span>
+                <span className="mono" style={{ fontSize: "12px", color: "#3a3a40" }}>84 / 100</span>
               </div>
             </div>
           </div>
@@ -99,10 +86,9 @@ export default function DashboardPage() {
         </Link>
 
         {/* Seam */}
-        <Link href="/dashboard/tool-2" className="card" style={card}>
-          <div aria-hidden="true" style={glow("radial-gradient(ellipse 60% 70% at 70% 26%, rgba(110,160,255,0.66), rgba(110,160,255,0) 70%), radial-gradient(ellipse 60% 70% at 30% 34%, rgba(255,170,130,0.5), rgba(255,170,130,0) 70%)")} />
+        <Link href="/dashboard/tool-2" className="card" data-mass="34,190" style={card}>
           <div aria-hidden="true" style={preview}>
-            <div style={{ padding: "14px 18px", borderRadius: "16px", background: "#ffffff", boxShadow: "0 16px 40px -24px rgba(60,50,90,0.5)" }}>
+            <div style={{ padding: "14px 18px", borderRadius: "4px", background: "#ffffff", border: "1px solid rgba(20,20,22,0.08)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.5)" }}>
               <p className="serif" style={{ fontSize: "15px", lineHeight: 1.4, color: "var(--body)" }}>…görevleri yerine getirebilir.</p>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 0", color: "var(--accent)" }}>
                 <span style={{ flex: 1, borderTop: "1px dashed currentColor" }} />
@@ -124,7 +110,7 @@ export default function DashboardPage() {
         </Link>
 
         {/* Yakında */}
-        <Link href="/dashboard/tool-3" className="card" style={{ ...card, background: "transparent", boxShadow: "none", border: "1.5px dashed rgba(40,25,30,0.2)" }}>
+        <Link href="/dashboard/tool-3" className="card" data-mass="16,170" style={{ ...card, background: "rgba(255,255,255,0.18)", boxShadow: "none", border: "1.5px dashed rgba(20,20,22,0.24)" }}>
           <div style={{ height: "168px" }} />
           <div style={body}>
             <p style={{ ...nameStyle, color: "var(--muted)" }}>———</p>

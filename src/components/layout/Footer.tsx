@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Bloom from "@/src/components/ui/Bloom";
 
 const LINKS = [
   { label: "GitHub",    href: "https://github.com/omerfarukpirhasanoglu" },
@@ -8,14 +7,16 @@ const LINKS = [
 ];
 
 /**
- * Kapanış: sayfanın gün döngüsü burada alacakaranlıktan sıcak geceye iner,
- * ana gradyan ufukta batan bir güneş gibi yarı görünür.
+ * Kapanış: zemin griden geceye iner; Akış'ın halkaları burada açık tona döner
+ * (data-akis-dark), kapanış yazısı da kendi kütlesiyle halkaları çeker.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer
+      className="zc"
+      data-akis-dark=""
       style={{
         position: "relative",
         overflow: "hidden",
@@ -26,21 +27,9 @@ export default function Footer() {
         textAlign: "center",
       }}
     >
-      <Bloom
-        blur={60}
-        style={{
-          position: "absolute",
-          left: "50%",
-          bottom: 0,
-          width: "min(110vw, 1500px)",
-          aspectRatio: "1 / 1",
-          transform: "translate(-50%, 64%)",
-          opacity: 0.7,
-        }}
-      />
-
       <p
         className="italic-serif"
+        data-mass="52,200"
         style={{
           position: "relative",
           margin: "0 auto",
@@ -48,7 +37,7 @@ export default function Footer() {
           fontSize: "clamp(50px, 7vw, 116px)",
           lineHeight: 0.94,
           letterSpacing: "-0.03em",
-          textShadow: "0 2px 40px rgba(40,15,10,0.35)",
+          textShadow: "0 2px 40px rgba(0,0,0,0.35)",
         }}
       >
         Still paying<br />attention.
@@ -67,7 +56,7 @@ export default function Footer() {
               alignItems: "center",
               minHeight: "48px",
               padding: "0 24px",
-              borderRadius: "999px",
+              borderRadius: "3px",
               fontSize: "15px",
               fontWeight: 500,
               ...(i === 0

@@ -1,4 +1,5 @@
 import Sidebar from "@/src/components/layout/Sidebar";
+import AkisField from "@/src/components/ui/AkisField";
 
 export default function DashboardLayout({
   children,
@@ -14,6 +15,7 @@ export default function DashboardLayout({
         background: "var(--soft-day)",
       }}
     >
+      <AkisField scroll="main" />
       <Sidebar />
       <main
         style={{

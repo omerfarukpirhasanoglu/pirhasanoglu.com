@@ -15,7 +15,7 @@ export default function Tool3Page() {
         textAlign: "center",
       }}
     >
-      <h1 className="italic-serif" style={{ fontSize: "clamp(56px, 6.5vw, 100px)", lineHeight: 0.9, letterSpacing: "-0.03em" }}>
+      <h1 className="italic-serif" data-mass="50,190" data-home="" style={{ fontSize: "clamp(56px, 6.5vw, 100px)", lineHeight: 0.9, letterSpacing: "-0.03em" }}>
         Yakında
       </h1>
 
@@ -24,7 +24,7 @@ export default function Tool3Page() {
         Hazır olduğunda burada olacak.
       </p>
 
-      <span className="mono" style={{ fontSize: "12px", padding: "6px 14px", borderRadius: "999px", background: "rgba(255,255,255,0.55)", color: "var(--muted)" }}>
+      <span className="mono" style={{ fontSize: "12px", padding: "6px 14px", borderRadius: "3px", background: "rgba(255,255,255,0.55)", color: "var(--muted)" }}>
         Geliştiriliyor
       </span>
 
@@ -38,8 +38,8 @@ export default function Tool3Page() {
           minHeight: "48px",
           padding: "0 24px",
           marginTop: "12px",
-          borderRadius: "999px",
-          background: "#1e1a22",
+          borderRadius: "3px",
+          background: "var(--ink)",
           color: "#ffffff",
           fontSize: "15px",
           fontWeight: 500,

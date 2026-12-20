@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #f6efe9;
-  --color-accent:     #c8105d;
-  --color-text:       #17142a;
-  --color-body:       #2e2733;
-  --color-muted:      #4a4258;
-  --color-border:     rgba(40,25,30,0.12);
+  --color-background: #eeedea;
+  --color-accent:     #141416;
+  --color-text:       #141416;
+  --color-body:       #2c2c30;
+  --color-muted:      #55555b;
+  --color-border:     rgba(20,20,22,0.12);
 
   --font-display: 'Instrument Serif', serif;
   --font-nav:     'Instrument Serif', serif;
@@ -15,23 +15,23 @@
 }
 
 :root {
-  --ink:    #17142a;
-  --body:   #2e2733;
-  --muted:  #4a4258;
-  --accent: #c8105d;
-  --night:  #28211a;
-  --line:   rgba(40,25,30,0.16);
+  --ink:    #141416;
+  --body:   #2c2c30;
+  --muted:  #55555b;
+  --accent: #141416;
+  --night:  #141416;
+  --line:   rgba(20,20,22,0.16);
   --pad-x:  clamp(20px, 5vw, 72px);
 
-  /* Ana sayfa: gündüzden akşama tek kesintisiz zemin */
-  --day-sky: linear-gradient(180deg, #d9e0ef 0%, #e9e6ee 9%, #f4ede8 20%, #f7eee7 34%, #f8e9df 52%, #f6dfd2 70%, #f0cfc1 86%, #e8bcae 100%);
-  /* Kapanış: alacakaranlıktan sıcak geceye */
-  --dusk:    linear-gradient(180deg, #e8bcae 0%, #d89d94 16%, #b0736f 32%, #74494a 50%, #3f2c2a 68%, #28211a 86%);
-  /* Panel ve araç sayfaları: üstte mavi, ortada krem, altta şeftali */
-  --soft-day: linear-gradient(180deg, #ccd8f0 0%, #e2e5f0 14%, #f3eee9 32%, #f6efe9 58%, #f8e2d3 82%, #f5cfb8 100%);
+  /* Ana sayfa: açık griden griye tek kesintisiz zemin */
+  --day-sky: linear-gradient(180deg, #dcdddf 0%, #e6e6e5 9%, #eeedea 22%, #efeeeb 40%, #ebeae7 58%, #e3e2df 76%, #d9d8d5 100%);
+  /* Kapanış: griden geceye */
+  --dusk:    linear-gradient(180deg, #d9d8d5 0%, #b9b8b5 16%, #8a8a8c 32%, #4e4e52 50%, #26262a 68%, #141416 86%);
+  /* Panel ve araç sayfaları */
+  --soft-day: linear-gradient(180deg, #dcdddf 0%, #e6e6e5 14%, #eeedea 32%, #efeeeb 58%, #e9e8e5 82%, #e3e2df 100%);
 
-  --shadow-card:  0 34px 70px -42px rgba(110,50,30,0.38), 0 2px 8px -4px rgba(110,50,30,0.08);
-  --shadow-panel: 0 50px 100px -60px rgba(110,50,30,0.45), 0 2px 10px -4px rgba(110,50,30,0.08);
+  --shadow-card:  0 34px 70px -42px rgba(20,20,22,0.4), 0 2px 8px -4px rgba(20,20,22,0.08);
+  --shadow-panel: 0 50px 100px -60px rgba(20,20,22,0.45), 0 2px 10px -4px rgba(20,20,22,0.08);
 }
 
 *, *::before, *::after {
@@ -58,8 +58,8 @@ button { font-family: inherit; }
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(23,20,42,0.18); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(23,20,42,0.32); }
+::-webkit-scrollbar-thumb { background: rgba(20,20,22,0.18); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(20,20,22,0.32); }
 
 /* ── Tipografi yardımcıları ─────────────────────────────────── */
 .mono  { font-family: var(--font-mono); letter-spacing: 0.02em; }
@@ -69,30 +69,18 @@ button { font-family: inherit; }
 /* Film greni: zemine dokunsal bir baskı hissi */
 .grain {
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  opacity: 0.11; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.1; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.09  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* ── Nefes alan gradyan ─────────────────────────────────────── */
-@keyframes bloom-breathe {
-  0%, 100% { transform: scale(1) translate(0, 0); }
-  50%      { transform: scale(1.11) translate(1.5%, -1%); }
-}
-@keyframes bloom-spin { to { transform: rotate(360deg); } }
-.bloom-breathe { animation: bloom-breathe 14s ease-in-out infinite; }
-.bloom-spin    { animation: bloom-spin 90s linear infinite; }
-
-/* Sidebar'daki minik kopya: aynı karakter, kısa döngü */
-@keyframes bloom-breathe-mini {
-  0%, 100% { transform: scale(1) translate(0, 0); }
-  50%      { transform: scale(1.12) translate(4%, -3%); }
-}
-.bloom-breathe-mini { animation: bloom-breathe-mini 6s ease-in-out infinite; }
-.bloom-spin-mini    { animation: bloom-spin 24s linear infinite; }
+/* ── Akış katmanı ───────────────────────────────────────────
+   Akış tuvali sabit ve z-index 1'de; .zc içindeki içerik onun üstünde kalır,
+   bölümlerin zeminleri altında. */
+.zc > * { position: relative; z-index: 2; }
 
 /* ── Hareket katmanı ────────────────────────────────────────── */
 .btn { transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s, background .25s; }
-.btn:hover  { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(40,20,10,.45); }
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 12px 30px -14px rgba(20,20,22,.55); }
 .btn:active { transform: translateY(0) scale(.98); }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 
@@ -100,18 +88,18 @@ button { font-family: inherit; }
 .ul:hover { background-size: 100% 1px; }
 
 .lift { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
-.lift:hover { transform: translateY(-2px); box-shadow: 0 30px 60px -30px rgba(60,30,20,.35); }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 30px 60px -30px rgba(20,20,22,.4); }
 
 .card { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 44px 80px -40px rgba(110,50,30,.42), 0 2px 8px -4px rgba(110,50,30,.1); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 44px 80px -40px rgba(20,20,22,.45), 0 2px 8px -4px rgba(20,20,22,.1); }
 .card .go { transition: background .25s, transform .25s cubic-bezier(.22,1,.36,1); }
-.card:hover .go { background: var(--accent); transform: translateX(3px); }
+.card:hover .go { background: #3a3a40; transform: translateX(3px); }
 
 .nav-item { transition: background .2s, box-shadow .2s; }
 .nav-item:hover { background: rgba(255,255,255,.55); }
 
 .drop { transition: border-color .2s, background .2s; }
-.drop:hover { border-color: rgba(200,16,93,.45); background: rgba(255,255,255,.6); }
+.drop:hover { border-color: rgba(20,20,22,.45); background: rgba(255,255,255,.6); }
 
 @keyframes caret { 50% { opacity: 0; } }
 .caret { display: inline-block; width: 1px; height: 1em; margin-left: 3px; vertical-align: -0.15em; background: var(--accent); animation: caret 1s steps(1) infinite; }
@@ -128,7 +116,7 @@ button { font-family: inherit; }
 .reveal-4 { animation-delay: 390ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bloom-breathe, .bloom-spin, .bloom-breathe-mini, .bloom-spin-mini, .caret, .reveal { animation: none; }
+  .caret, .reveal { animation: none; }
   html { scroll-behavior: auto; }
 }
 

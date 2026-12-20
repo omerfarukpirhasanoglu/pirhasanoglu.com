@@ -10,7 +10,6 @@ import {
   Loader,
   LucideIcon,
 } from "lucide-react";
-import Bloom from "@/src/components/ui/Bloom";
 
 interface MenuItem {
   name: string;
@@ -43,14 +42,13 @@ export default function Sidebar() {
         flexDirection: "column",
         width: expanded ? "224px" : "64px",
         transition: "width 0.30s cubic-bezier(0.22,1,0.36,1)",
-        borderRight: "1px solid rgba(40,25,30,0.09)",
+        borderRight: "1px solid rgba(20,20,22,0.09)",
         zIndex: 20,
         flexShrink: 0,
         overflow: "hidden",
         padding: "18px 10px",
       }}
     >
-      {/* Logo: ana sayfadaki gradyanın nefes alan minik kopyası */}
       <Link
         href="/"
         aria-label="Ana Sayfa"
@@ -65,9 +63,12 @@ export default function Sidebar() {
           flexShrink: 0,
         }}
       >
-        <span style={{ position: "relative", width: "30px", height: "30px", flexShrink: 0 }}>
-          <Bloom variant="mini" blur={3} style={{ position: "absolute", inset: 0 }} />
-        </span>
+        {/* Logo: Akış'ın özeti, bir odağa doğru kayan üç halka */}
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="var(--ink)" style={{ flexShrink: 0 }}>
+          <circle cx="15" cy="15" r="13" strokeOpacity="0.3" />
+          <circle cx="16.6" cy="14" r="8.6" strokeOpacity="0.55" />
+          <circle cx="18.2" cy="13" r="4.2" strokeWidth="1.5" />
+        </svg>
         <span
           className="serif"
           style={{ fontSize: "20px", opacity: expanded ? 1 : 0, transition: "opacity 0.2s" }}
@@ -93,11 +94,11 @@ export default function Sidebar() {
                 gap: "13px",
                 minHeight: "44px",
                 padding: "0 12px",
-                borderRadius: "12px",
+                borderRadius: "4px",
                 whiteSpace: "nowrap",
                 flexShrink: 0,
                 background: isActive ? "#ffffff" : "transparent",
-                boxShadow: isActive ? "0 6px 20px -12px rgba(60,30,20,0.35)" : "none",
+                boxShadow: isActive ? "0 6px 20px -12px rgba(20,20,22,0.35)" : "none",
               }}
             >
               <Icon
@@ -106,7 +107,7 @@ export default function Sidebar() {
                   width: "18px",
                   height: "18px",
                   flexShrink: 0,
-                  color: isActive ? "var(--accent)" : "#3e3646",
+                  color: isActive ? "var(--accent)" : "#3a3a40",
                 }}
               />
               <span
@@ -116,14 +117,14 @@ export default function Sidebar() {
                   alignItems: "baseline",
                   fontSize: "15px",
                   fontWeight: isActive ? 500 : 400,
-                  color: isActive ? "var(--ink)" : "#3e3646",
+                  color: isActive ? "var(--ink)" : "#3a3a40",
                   opacity: expanded ? 1 : 0,
                   transition: "opacity 0.18s",
                 }}
               >
                 {item.name}
                 {item.version && (
-                  <span style={{ marginLeft: "auto", fontSize: "12px", color: "#5a5262" }}>{item.version}</span>
+                  <span style={{ marginLeft: "auto", fontSize: "12px", color: "#5a5a60" }}>{item.version}</span>
                 )}
               </span>
             </Link>

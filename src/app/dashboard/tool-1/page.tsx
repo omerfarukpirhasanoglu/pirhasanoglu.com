@@ -128,7 +128,7 @@ function AgentInterpretation({
   const canSend = !!answer.trim() && !isAnswering;
 
   return (
-    <div style={{ padding: "clamp(22px, 2.6vw, 32px)", borderRadius: "20px", background: "linear-gradient(135deg, rgba(255,235,222,0.9), rgba(255,232,242,0.9))" }}>
+    <div style={{ padding: "clamp(22px, 2.6vw, 32px)", borderRadius: "4px", background: "#f1f1ef", border: "1px solid rgba(20,20,22,0.06)" }}>
       <p style={{ ...label, marginBottom: "12px" }}>Analiz Yorumu</p>
 
       <p className="italic-serif" style={{ fontSize: "clamp(19px, 1.8vw, 23px)", lineHeight: 1.55, color: "var(--body)", marginBottom: isCompleted ? 0 : "18px" }}>
@@ -153,8 +153,8 @@ function AgentInterpretation({
             disabled={isAnswering}
             style={{
               flex: "1 1 240px", minHeight: "48px", fontSize: "15px", color: "var(--ink)",
-              background: "rgba(255,255,255,0.85)", border: "1px solid rgba(40,25,30,0.12)",
-              borderRadius: "999px", padding: "0 20px", outline: "none",
+              background: "rgba(255,255,255,0.85)", border: "1px solid rgba(20,20,22,0.12)",
+              borderRadius: "3px", padding: "0 20px", outline: "none",
             }}
           />
           <button type="submit" className="btn" disabled={!canSend} style={{ ...primaryButton(canSend), minHeight: "48px", padding: "0 26px" }}>
@@ -189,12 +189,12 @@ function ResultPanel({
   const colors = result.renk_analizi.dominant_colors;
 
   return (
-    <section style={{ ...resultCard, display: "flex", flexDirection: "column", gap: "40px" }}>
+    <section data-mass="40,260" style={{ ...resultCard, display: "flex", flexDirection: "column", gap: "40px" }}>
 
       {/* Dominant palet */}
       <div>
         <p style={{ ...label, marginBottom: "14px" }}>Dominant Palet</p>
-        <div style={{ display: "flex", height: "64px", borderRadius: "14px", overflow: "hidden" }}>
+        <div style={{ display: "flex", height: "64px", borderRadius: "3px", overflow: "hidden" }}>
           {colors.map((r, i) => (
             <div key={i} title={`${r.isim} %${r.yuzde}`} style={{ flex: r.yuzde, background: rgbToCss(r.rgb) }} />
           ))}
@@ -217,7 +217,7 @@ function ResultPanel({
           <h2 className="italic-serif" style={{ fontSize: "clamp(52px, 5vw, 76px)", lineHeight: 0.95 }}>
             {result.stil.tahmin}
           </h2>
-          <p className="mono" style={{ fontSize: "12px", color: "#3e3646", margin: "10px 0 26px" }}>
+          <p className="mono" style={{ fontSize: "12px", color: "#3a3a40", margin: "10px 0 26px" }}>
             {result.renk_analizi.stil_tahmini} · %{result.stil.guven} güven
           </p>
 
@@ -226,10 +226,10 @@ function ResultPanel({
             {result.stil.diger_olasiliklar.map((item) => (
               <div key={item.stil} style={{ display: "flex", alignItems: "center", gap: "14px" }}>
                 <span style={{ fontSize: "14px", color: "var(--body)", width: "110px", flexShrink: 0 }}>{item.stil}</span>
-                <span style={{ flex: 1, height: "4px", background: "rgba(23,20,42,0.07)", borderRadius: "2px", overflow: "hidden" }}>
-                  <span style={{ display: "block", width: `${item.guven_yuzdesi}%`, height: "100%", borderRadius: "2px", background: "linear-gradient(90deg, #ff7a3d, #ff86b8)" }} />
+                <span style={{ flex: 1, height: "4px", background: "rgba(20,20,22,0.07)", borderRadius: "2px", overflow: "hidden" }}>
+                  <span style={{ display: "block", width: `${item.guven_yuzdesi}%`, height: "100%", borderRadius: "2px", background: "var(--ink)" }} />
                 </span>
-                <span className="mono" style={{ fontSize: "12px", color: "#3e3646", width: "38px", textAlign: "right" }}>%{item.guven_yuzdesi}</span>
+                <span className="mono" style={{ fontSize: "12px", color: "#3a3a40", width: "38px", textAlign: "right" }}>%{item.guven_yuzdesi}</span>
               </div>
             ))}
           </div>
@@ -240,15 +240,15 @@ function ResultPanel({
           <p style={{ ...label, marginBottom: "8px" }}>Uyum Skoru</p>
           <p className="italic-serif" style={{ fontSize: "clamp(52px, 5vw, 76px)", lineHeight: 0.95 }}>
             {result.renk_analizi.uyum_analizi.skor}
-            <span className="mono" style={{ fontStyle: "normal", fontSize: "14px", color: "#3e3646" }}> / 100</span>
+            <span className="mono" style={{ fontStyle: "normal", fontSize: "14px", color: "#3a3a40" }}> / 100</span>
           </p>
-          <span className="mono" style={{ display: "inline-block", marginTop: "14px", fontSize: "12px", padding: "5px 12px", borderRadius: "999px", background: "rgba(200,16,93,0.08)", color: "var(--accent)" }}>
+          <span className="mono" style={{ display: "inline-block", marginTop: "14px", fontSize: "12px", padding: "5px 12px", borderRadius: "3px", background: "rgba(20,20,22,0.08)", color: "var(--accent)" }}>
             {result.renk_analizi.uyum_analizi.tur}
           </span>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "26px" }}>
             {colors.map((r, i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
-                <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: rgbToCss(r.rgb), boxShadow: "inset 0 0 0 1px rgba(23,20,42,0.08)" }} />
+                <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: rgbToCss(r.rgb), boxShadow: "inset 0 0 0 1px rgba(20,20,22,0.08)" }} />
                 <span className="mono" style={{ fontSize: "11px", color: "var(--muted)" }}>%{r.yuzde}</span>
               </div>
             ))}
@@ -260,7 +260,7 @@ function ResultPanel({
       <AgentInterpretation result={result} onSubmitAnswer={onSubmitAnswer} isAnswering={isAnswering} />
 
       {/* Teknik detaylar */}
-      <div style={{ borderTop: "1px solid rgba(23,20,42,0.08)", paddingTop: "18px" }}>
+      <div style={{ borderTop: "1px solid rgba(20,20,22,0.08)", paddingTop: "18px" }}>
         <button
           type="button"
           onClick={() => setShowTech(p => !p)}
@@ -353,10 +353,11 @@ export default function ChromaPage() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch", marginBottom: "40px" }}>
         <label
           className="drop"
+          data-mass="26,170"
           style={{
             flex: "1 1 460px", minWidth: 0, position: "relative", display: "flex", alignItems: "center", gap: "22px",
-            minHeight: "148px", padding: "24px 28px", borderRadius: "24px",
-            border: "1.5px dashed rgba(40,25,30,0.22)", background: "rgba(255,255,255,0.42)", cursor: "pointer",
+            minHeight: "148px", padding: "24px 28px", borderRadius: "6px",
+            border: "1.5px dashed rgba(20,20,22,0.22)", background: "rgba(255,255,255,0.42)", cursor: "pointer",
           }}
         >
           <input
@@ -368,7 +369,7 @@ export default function ChromaPage() {
           />
           {previewUrl ? (
             <>
-              <span style={{ width: "96px", height: "96px", flexShrink: 0, borderRadius: "16px", overflow: "hidden", boxShadow: "0 10px 30px -16px rgba(60,30,20,0.5)" }}>
+              <span style={{ width: "96px", height: "96px", flexShrink: 0, borderRadius: "4px", overflow: "hidden", boxShadow: "0 10px 30px -16px rgba(20,20,22,0.5)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={previewUrl} alt="Önizleme" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </span>
@@ -379,7 +380,7 @@ export default function ChromaPage() {
             </>
           ) : (
             <>
-              <span style={{ width: "72px", height: "72px", flexShrink: 0, borderRadius: "18px", background: "rgba(255,255,255,0.8)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ width: "72px", height: "72px", flexShrink: 0, borderRadius: "4px", background: "rgba(255,255,255,0.8)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <UploadCloud style={{ width: "28px", height: "28px", color: "var(--muted)" }} />
               </span>
               <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
