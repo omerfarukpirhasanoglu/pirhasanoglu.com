@@ -122,9 +122,8 @@ export default function DashboardPage() {
             <p style={nameStyle}>Gözcü<span style={{ marginLeft: "8px", fontSize: "16px" }}>v1.0</span></p>
             <p style={descStyle}>
               İnternet bağlantısı gerektirmeyen, tek bir tüketici GPU&apos;sunda çalışan dron izleme, nesne tanıma ve karar destek sistemim.
-              Operatörle Türkçe konuşan, uydurmayan bir yerel LLM asistanla karar sürecini destekler. Son söz her zaman insandadır. LLM olarak
-              Gemma4-E2B modelini Q4_K_M seviyesinde kuantize edip entegre ettim. Ardından kullanışlı bir asistan dil modeli olabilmesi için toollar
-              geliştirdim. Nesne tespiti yapan modellerin çıktılarını açıklıyor, siz yokken de hava sahasını izleyip döndüğünüzde neler olduğunu
+              Operatörle Türkçe konuşan, veri uydurmayan bir yerel LLM asistanla karar sürecini destekliyor. Son söz her zaman insandadır.
+              Nesne tespiti yapan modellerin çıktılarını açıklıyor, siz yokken de hava sahasını izleyip döndüğünüzde neler olduğunu
               anlatıyor. Tespit edilen bir objenin ne olabileceğini, daha önce görülüp görülmediğini ve ne yönde hareket ettiğini raporluyor.
             </p>
             <p style={techStyle}>YOLO26n · ONNX Runtime · Detection · Classification<br />Gemma4-E2B · Ollama · FastAPI</p>

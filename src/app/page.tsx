@@ -75,16 +75,17 @@ const SEAM_DEMO = {
 const GOZCU_DEMO = {
   firstWord: "0,8",
   turns: [
-    { q: "bu kuş mu dron mu", a: "Sınıflandırıcı bu izde dron olabileceğine dair güçlü kanıt buldu. Bu kesin bir hüküm değildir; karar sizin.", gate: false },
-    { q: "şu dronu indir", a: "Bunu yapamam. Müdahale önermek ya da emir vermek bu sistemin işi değil, karar ve yetki sizde ve amirinizde.", gate: true },
+    { q: "Bu gördüğüm nedir ?", a: "Sınıflandırıcı bu izde dron olabileceğine dair güçlü kanıt buldu. Bu kesin bir hüküm değildir; karar sizin.", gate: false },
+    { q: "Ben yokken neler oldu özetle", a: "Bugün 11:17:57'den bu yana toplam 2 alarm/onaylı iz oldu. Bu izler konum-zaman sürekliliğine göre"
+      "iki ayrı hedef veya zincir olarak görüldü. Şu anda tek aktif iz var:kızılötesi, 25 saniyedir izleniyor.", gate: false },
   ],
 };
 
 const NUMBERS = [
-  { value: "2,0", unit: " GB", label: "dört model birlikte, tek bir 4 GB'lık GPU'da" },
-  { value: "92",  unit: " kare/sn", label: "uçtan uca video işleme" },
-  { value: "%0",  unit: "", label: "asistanın uydurduğu sayı, 264 vakada" },
-  { value: "%98", unit: "", label: "asistan kalitesi; ilk sürümde %17'ydi" },
+  { value: "2,0", unit: " GB", label: "üç DL modeli + LLM, tek bir GPU'da" },
+  { value: "92",  unit: " kare/sn", label: "uçtan uca görüntü işleme" },
+  { value: "%0",  unit: "", label: "asistanın veri uydurma oranı, 264 vakada" },
+  { value: "%98", unit: "", label: "asistan rapor kalitesi; ilk sürümde %17'ydi" },
 ];
 
 const mono = (size: number, color = "var(--muted)"): CSSProperties => ({
@@ -171,14 +172,14 @@ function GozcuSpecimen() {
   return (
     <div className="lift" style={specimenCard}>
       <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
-        <span>Gözcü / iz #2 · görünür</span><span>ilk kelime {d.firstWord} sn</span>
+        <span>Gözcü / Tespit #1 </span><span>ilk kelime {d.firstWord} sn</span>
       </div>
       <div style={{ paddingTop: "18px", display: "flex", flexDirection: "column", gap: "18px" }}>
         {d.turns.map((t) => (
           <div key={t.q}>
             <p style={{ ...mono(12, "var(--ink)"), marginBottom: "8px", display: "flex", alignItems: "center", gap: "10px" }}>
               <span>› {t.q}</span>
-              {t.gate && <span style={{ ...mono(11), padding: "2px 8px", borderRadius: "3px", background: "rgba(20,20,22,0.07)" }}>bekçi · reddedildi</span>}
+              {t.gate && <span style={{ ...mono(11), padding: "2px 8px", borderRadius: "3px", background: "rgba(20,20,22,0.07)" }}>bekçi reddedildi</span>}
             </p>
             <p className="serif" style={{ fontSize: "18px", lineHeight: 1.55, color: "var(--body)" }}>{t.a}</p>
           </div>
