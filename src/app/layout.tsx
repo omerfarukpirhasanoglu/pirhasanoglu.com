@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Ömer Faruk Pirhasanoğlu & Proje Vitrini",
-  description: "Derin öğrenme, bilgisayarla görme ve NLP alanlarında uçtan uca yapay zeka teknolojileri.",
+  description: "Deep Learning, Agentic AI, Local LLM alanlarında uçtan uca yapay zeka teknolojileri.",
   metadataBase: new URL('https://pirhasanoglu.com'),
 };
 

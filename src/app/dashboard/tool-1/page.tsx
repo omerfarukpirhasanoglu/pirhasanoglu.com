@@ -278,7 +278,7 @@ function ResultPanel({
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
-export default function ChromaPage() {
+export default function TintPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -333,7 +333,7 @@ export default function ChromaPage() {
     <div style={{ maxWidth: "1040px", margin: "0 auto", padding: "clamp(48px, 6vw, 80px) var(--pad-x) 96px" }}>
 
       <ToolHeader
-        name="Chroma"
+        name="Tint"
         version="v1.3"
         description="Keras tabanlı CNN Görüntü sınıflandırma ve stil analizi modelimin deterministik metriklerinin gücü ve inşa ettiğim Agentic workflowun bağlamsal LLM yorum gücü birleştirildi."
         changelogOpen={showChangelog}
@@ -396,7 +396,7 @@ export default function ChromaPage() {
             {isLoading ? "Analiz Ediliyor…" : "Analiz Et"}
           </button>
           <p style={{ textAlign: "center", fontSize: "13px", color: "var(--muted)" }}>
-            Chroma bir yapay zeka modelidir ve hata yapabilir.
+            Tint bir yapay zeka modelidir ve hata yapabilir.
           </p>
         </div>
       </div>

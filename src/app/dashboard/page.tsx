@@ -57,7 +57,7 @@ export default function DashboardPage() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "24px", marginTop: "clamp(44px, 5vw, 68px)" }}>
 
-        {/* Chroma */}
+        {/* Tint */}
         <Link href="/dashboard/tool-1" className="card" data-mass="34,190" style={card}>
           <div aria-hidden="true" style={preview}>
             <div style={{ padding: "16px 18px", borderRadius: "4px", background: "#ffffff", border: "1px solid rgba(20,20,22,0.08)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.5)" }}>
@@ -75,7 +75,7 @@ export default function DashboardPage() {
             </div>
           </div>
           <div style={body}>
-            <p style={nameStyle}>Chroma<span style={{ marginLeft: "8px", fontSize: "20px" }}>v1.3</span></p>
+            <p style={nameStyle}>Tint<span style={{ marginLeft: "8px", fontSize: "20px" }}>v1.3</span></p>
             <p style={descStyle}>
               Agentic workflowuma bağlı, Keras tabanlı konvolüsyonel sinir ağları (CNN) kullanarak yüklenen görüntülerin özniteliklerini çıkaran ve yüksek doğrulukla analiz eden modelim.
               Bu model sayesinde tarzınızı uzman bir yapay zekanın detaylı metrikleriyle ve bu metriklerin LLM yorumlarıyla inceleyebilirsiniz.

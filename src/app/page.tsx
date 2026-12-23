@@ -18,7 +18,7 @@ const TECH_COLS = [
 
 const PROJECTS = [
   {
-    name: "Chroma",
+    name: "Tint",
     version: "v1.3",
     tags: ["Keras", "CNN", "Transfer Learning", "cv", "LangGraph", "LLM Integration"],
     href: "/dashboard/tool-1",
@@ -44,8 +44,8 @@ const PROJECTS = [
   },
 ];
 
-/* Ana sayfadaki Chroma örneği. Gerçek bir analiz çıktısıyla değiştirilebilir. */
-const CHROMA_DEMO = {
+/* Ana sayfadaki Tint örneği. Gerçek bir analiz çıktısıyla değiştirilebilir. */
+const Tint_DEMO = {
   ms: 412,
   palette: [
     { rgb: "#1f2a44", pct: 34 },
@@ -72,8 +72,7 @@ const SEAM_DEMO = {
   boundaries: [0.94, 0.88],
 };
 
-/* Airwatch = Gözcü */
-const AIRWATCH_DEMO = {
+const GOZCU_DEMO = {
   firstWord: "0,8",
   turns: [
     { q: "bu kuş mu dron mu", a: "Sınıflandırıcı bu izde dron olabileceğine dair güçlü kanıt buldu. Bu kesin bir hüküm değildir; karar sizin.", gate: false },
@@ -111,12 +110,12 @@ const specimenCard: CSSProperties = {
   padding: "clamp(20px, 2.4vw, 30px)",
 };
 
-function ChromaSpecimen() {
-  const d = CHROMA_DEMO;
+function TintSpecimen() {
+  const d = TINT_DEMO;
   return (
     <div className="lift" style={{ ...specimenCard, boxShadow: "0 30px 80px -40px rgba(20,20,22,0.45)" }}>
       <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
-        <span>chroma / analiz</span><span>{d.ms} ms</span>
+        <span>Tint / analiz</span><span>{d.ms} ms</span>
       </div>
       <div style={{ height: "10px", display: "flex", borderRadius: "5px", overflow: "hidden", margin: "20px 0 22px" }}>
         {d.palette.map((c) => <div key={c.rgb} style={{ flex: c.pct, background: c.rgb }} />)}
@@ -167,12 +166,12 @@ function SeamSpecimen() {
   );
 }
 
-function AirwatchSpecimen() {
-  const d = AIRWATCH_DEMO;
+function GozcuSpecimen() {
+  const d = GOZCU_DEMO;
   return (
     <div className="lift" style={specimenCard}>
       <div style={{ ...mono(12), display: "flex", justifyContent: "space-between", paddingBottom: "14px", borderBottom: "1px solid rgba(20,20,22,0.08)" }}>
-        <span>airwatch / iz #2 · görünür</span><span>ilk kelime {d.firstWord} sn</span>
+        <span>Gözcü / iz #2 · görünür</span><span>ilk kelime {d.firstWord} sn</span>
       </div>
       <div style={{ paddingTop: "18px", display: "flex", flexDirection: "column", gap: "18px" }}>
         {d.turns.map((t) => (
@@ -253,7 +252,7 @@ export default function LandingPage() {
             <p style={{ maxWidth: "400px", fontSize: "16px", lineHeight: 1.6, color: "var(--body)" }}>
               Derin öğrenmenin veriyi anlama gücünü, LLM&apos;lerin bağlamsal yorumlama yetenekleriyle birleştiriyorum.
             </p>
-            <p style={mono(12, "#3a3a40")}>Proje Vitrini · 2026</p>
+            <p style={mono(12, "#3a3a40")}>Proje Vitrinim</p>
           </div>
         </header>
 
@@ -291,7 +290,7 @@ export default function LandingPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "clamp(12px, 2vw, 28px)", maxWidth: "1520px", margin: "0 auto" }}>
             {PROJECTS.map((p, i) => {
               const seam = i === 1;
-              const Specimen = i === 0 ? ChromaSpecimen : i === 1 ? SeamSpecimen : AirwatchSpecimen;
+              const Specimen = i === 0 ? TintSpecimen : i === 1 ? SeamSpecimen : GozcuSpecimen;
               return (
                 <article
                   key={p.name}
@@ -332,7 +331,7 @@ export default function LandingPage() {
 
         {/* ── SAYILAR ── */}
         <section id="sayilar" className="zc" data-mass="30,190" style={{ position: "relative", padding: "clamp(80px, 9vw, 130px) var(--pad-x) clamp(90px, 10vw, 150px)" }}>
-          <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "clamp(40px, 5vw, 64px)" }}>Airwatch · tek bir tüketici GPU&apos;sunda</p>
+          <p style={{ ...mono(12), textTransform: "uppercase", textAlign: "center", marginBottom: "clamp(40px, 5vw, 64px)" }}>Gözcü · Kendi GPU&apos;umda</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "48px 0", maxWidth: "1200px", margin: "0 auto" }}>
             {NUMBERS.map((n) => (
               <div key={n.label} style={{ minWidth: 0, padding: "0 28px", borderLeft: "1px solid rgba(20,20,22,0.18)" }}>
@@ -344,7 +343,7 @@ export default function LandingPage() {
             ))}
           </div>
           <p style={{ textAlign: "center", marginTop: "clamp(48px, 6vw, 72px)" }}>
-            <Link href="/dashboard/tool-3" className="ul" style={{ fontSize: "15px", fontWeight: 500 }}>Airwatch&apos;ın tüm ölçümleri →</Link>
+            <Link href="/dashboard/tool-3" className="ul" style={{ fontSize: "15px", fontWeight: 500 }}>Gözcü&apos;nün tüm ölçümleri →</Link>
           </p>
         </section>
       </div>

@@ -20,7 +20,7 @@ interface MenuItem {
 
 const menuItems: MenuItem[] = [
   { name: "Dashboard", href: "/dashboard",        icon: LayoutDashboard },
-  { name: "Chroma",    version: "v1.3", href: "/dashboard/tool-1", icon: ImageIcon },
+  { name: "Tint",    version: "v1.3", href: "/dashboard/tool-1", icon: ImageIcon },
   { name: "Seam",      version: "v1.1", href: "/dashboard/tool-2", icon: ScanText },
   { name: "Gözcü",  version: "v1.0", href: "/dashboard/tool-3", icon: Radar },
 ];
