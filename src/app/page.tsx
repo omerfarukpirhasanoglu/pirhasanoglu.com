@@ -76,8 +76,7 @@ const GOZCU_DEMO = {
   firstWord: "0,8",
   turns: [
     { q: "Bu gördüğüm nedir ?", a: "Sınıflandırıcı bu izde dron olabileceğine dair güçlü kanıt buldu. Bu kesin bir hüküm değildir; karar sizin.", gate: false },
-    { q: "Ben yokken neler oldu özetle", a: "Bugün 11:17:57'den bu yana toplam 2 alarm/onaylı iz oldu. Bu izler konum-zaman sürekliliğine göre"
-      "iki ayrı hedef veya zincir olarak görüldü. Şu anda tek aktif iz var:kızılötesi, 25 saniyedir izleniyor.", gate: false },
+    { q: "Ben yokken neler oldu özetle", a: "Bugün 11:17:57'den bu yana toplam 2 alarm/onaylı iz oldu. Bu izler konum-zaman sürekliliğine göre iki ayrı hedef veya zincir olarak görüldü. Şu anda tek aktif iz var:kızılötesi, 25 saniyedir izleniyor.", gate: false },
   ],
 };
 
