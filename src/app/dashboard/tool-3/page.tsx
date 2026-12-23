@@ -103,7 +103,7 @@ export default function GozcuPage() {
       {/* ── başlık ── */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "24px" }}>
         <h1 className="italic-serif" data-mass="50,190" data-home="" style={{ fontSize: "clamp(64px, 7vw, 108px)", lineHeight: 0.9, letterSpacing: "-0.035em" }}>
-          Gözcü<span style={{ marginLeft: "0.5em", fontSize: "0.2em", letterSpacing: 0 }}>bitirme projesi</span>
+          Gözcü<span style={{ marginLeft: "0.5em", fontSize: "0.2em", letterSpacing: 0 }}>v1.0</span>
         </h1>
         <a href={REPO} target="_blank" rel="noopener noreferrer" className="ul" style={{ fontSize: "15px", fontWeight: 500, color: "var(--ink)" }}>GitHub ↗</a>
       </div>
