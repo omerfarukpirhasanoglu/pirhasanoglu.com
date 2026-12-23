@@ -97,13 +97,13 @@ const Arrow = ({ label: l }: { label?: string }) => (
   </span>
 );
 
-export default function AirwatchPage() {
+export default function GozcuPage() {
   return (
     <div style={{ maxWidth: "1120px", margin: "0 auto", padding: "clamp(56px, 7vw, 96px) var(--pad-x) 120px" }}>
       {/* ── başlık ── */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "24px" }}>
         <h1 className="italic-serif" data-mass="50,190" data-home="" style={{ fontSize: "clamp(64px, 7vw, 108px)", lineHeight: 0.9, letterSpacing: "-0.035em" }}>
-          Airwatch<span style={{ marginLeft: "0.5em", fontSize: "0.2em", letterSpacing: 0 }}>bitirme projesi</span>
+          Gözcü<span style={{ marginLeft: "0.5em", fontSize: "0.2em", letterSpacing: 0 }}>bitirme projesi</span>
         </h1>
         <a href={REPO} target="_blank" rel="noopener noreferrer" className="ul" style={{ fontSize: "15px", fontWeight: 500, color: "var(--ink)" }}>GitHub ↗</a>
       </div>

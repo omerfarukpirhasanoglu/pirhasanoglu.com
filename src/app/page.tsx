@@ -8,11 +8,11 @@ const GITHUB = "https://github.com/omerfarukpirhasanoglu";
 const TECH_COLS = [
   {
     label: "Teknoloji & Mimari Deneyimlerim",
-    items: "NLP, Transformer Architecture, Agentic AI\nTransfer Learning, Fine-Tuning\nAI Backend, Text Segmentation\n Local LLM, Inference Optimization",
+    items: "AI Backend, Docker Deployment\nTransfer Learning, Fine-Tuning\nNLP, Transformer Architecture\nLocal LLM, Inference Optimization",
   },
   {
     label: "Altyapı & Araç Deneyimlerim",
-    items: "llama.cpp, Ollama\n Keras, PyTorch, LangGraph\nONNX Runtime, FastAPI, Docker",
+    items: "Llama.cpp, Ollama\n Keras, PyTorch, LangGraph\nONNX Runtime, FastAPI, Docker",
   },
 ];
 
