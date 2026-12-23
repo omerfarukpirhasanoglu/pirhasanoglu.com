@@ -7,12 +7,12 @@ const GITHUB = "https://github.com/omerfarukpirhasanoglu";
 
 const TECH_COLS = [
   {
-    label: "Model & Mimari",
-    items: "Keras, PyTorch, LangGraph\nCNN, NLP, Transformer Architecture\nTransfer Learning, Fine-Tuning\nRegularization, Text Segmentation",
+    label: "Teknoloji & Mimari Deneyimlerim",
+    items: "NLP, Transformer Architecture, Agentic AI\nTransfer Learning, Fine-Tuning\nAI Backend, Text Segmentation\n Local LLM, Inference Optimization",
   },
   {
-    label: "Altyapı & Araçlar",
-    items: "FastAPI, Docker, Git\nONNX Runtime, Python\nAI Backend",
+    label: "Altyapı & Araç Deneyimlerim",
+    items: "llama.cpp, Ollama\n Keras, PyTorch, LangGraph\nONNX Runtime, FastAPI, Docker",
   },
 ];
 
@@ -229,7 +229,7 @@ export default function LandingPage() {
               className="reveal reveal-1"
               style={{ marginBottom: "20px", fontSize: "clamp(13px, 1.2vw, 16px)", fontWeight: 500, letterSpacing: "0.16em", color: "var(--ink)" }}
             >
-              DEEP LEARNING · COMPUTER VISION · NLP  · AGENTIC AI
+              DEEP LEARNING · AGENTIC AI · LOCAL LLM · INFERENCE OPTIMIZATION
             </p>
             <h1
               className="italic-serif reveal reveal-2"
@@ -250,7 +250,7 @@ export default function LandingPage() {
 
           <div className="reveal reveal-4" style={{ position: "relative", zIndex: 2, display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "20px" }}>
             <p style={{ maxWidth: "400px", fontSize: "16px", lineHeight: 1.6, color: "var(--body)" }}>
-              Derin öğrenmenin veriyi anlama gücünü, LLM&apos;lerin bağlamsal yorumlama yetenekleriyle birleştiriyorum.
+              Derin öğrenmenin veriyi anlama gücünü, LLM&apos;lerin bağlamsal yorumlama yetenekleriyle birleştiriyorum. Ayrıca yerelde çalışan LLM&apos;lerin çıkarım maliyetini optimize ediyorum.
             </p>
             <p style={mono(12, "#3a3a40")}>Proje Vitrinim</p>
           </div>
@@ -262,15 +262,15 @@ export default function LandingPage() {
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "40px clamp(32px, 5vw, 72px)", maxWidth: "1120px", margin: "clamp(60px, 7vw, 92px) auto 0" }}>
             <p style={{ flex: "1.4 1 420px", minWidth: 0, paddingTop: "18px", borderTop: "1px solid var(--line)", fontSize: "16px", lineHeight: 1.8, color: "var(--body)" }}>
-              Derin öğrenme, bilgisayarla görme, doğal dil işleme ve Agentic workflow
+              Derin Öğrenme, Agentic AI Workflow, Local LLM ve Inference Optimization
               alanlarında uzmanlaşmakta olan 4. sınıf Bilgisayar Mühendisliği öğrencisiyim.
-              Kısıtlı donanım kaynaklarıyla verimli model eğitimi ve ölçülebilir
-              performans kazanımı sağlayan mimariler geliştirme konusunda pratik
-              deneyim sahibiyim. Geliştirdiğim custom DL/ML modelinin hem
-              birbirleri ile hem de LLM&apos;ler ile iletişim kurup görev dizilerini yerine
-              getirebildiği ekosistemler inşa ediyorum. Bu sayede deterministik DL/ML
-              algoritmalarının gücünü, LLM&apos;lerin bağlamsal yorumlama yetenekleriyle birleştirerek
-              yapay zekanın en güçlü iki kolunu bir araya getiren çözümler üretiyorum.
+              Kısıtlı donanım kaynaklarıyla verimli model eğitimi ve yerel LLM çıkarımlarında
+              ölçülebilir performans kazanımı sağlayan mimariler geliştirme konusunda pratik
+              deneyim sahibiyim. Geliştirdiğim custom DL/ML modelinin hem birbirleri ile hem de
+              LLM&apos;ler ile iletişim kurup görev dizilerini yerine getirebildiği ekosistemler
+              inşa ediyorum. Bu sayede deterministik DL/ML algoritmalarının gücünü, LLM&apos;lerin
+              bağlamsal yorumlama yetenekleriyle birleştirerek yapay zekanın en güçlü iki kolunu
+              bir araya getiren çözümler üretiyorum.
             </p>
             {TECH_COLS.map((col) => (
               <div key={col.label} style={{ flex: "1 1 220px", minWidth: 0, paddingTop: "18px", borderTop: "1px solid var(--line)" }}>
