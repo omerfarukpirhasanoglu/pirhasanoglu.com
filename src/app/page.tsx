@@ -45,7 +45,7 @@ const PROJECTS = [
 ];
 
 /* Ana sayfadaki Tint örneği. Gerçek bir analiz çıktısıyla değiştirilebilir. */
-const Tint_DEMO = {
+const TINT_DEMO = {
   ms: 412,
   palette: [
     { rgb: "#1f2a44", pct: 34 },
