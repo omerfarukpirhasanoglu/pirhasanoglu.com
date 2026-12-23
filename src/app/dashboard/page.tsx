@@ -111,9 +111,9 @@ export default function DashboardPage() {
 
         <Link href="/dashboard/tool-3" className="card" data-mass="34,190" style={card}>
           <div aria-hidden="true" style={preview}>
-            <div style={{ padding: "14px 18px", borderRadius: "4px", background: "#1c1c1f", color: "#e8e7e3", border: "1px solid rgba(20,20,22,0.2)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.6)" }}>
+            <div style={{ padding: "14px 18px", borderRadius: "4px", background: "#ffffff", color: "#e8e7e3", border: "1px solid rgba(20,20,22,0.2)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.6)" }}>
               <p style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: "0.04em", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
-                İZ #2 <span style={{ fontSize: "10px", padding: "1px 6px", borderRadius: "2px", background: "rgba(255,255,255,0.14)" }}>AKTİF</span>
+                Tespit #1
               </p>
               <p style={{ fontSize: "13px", lineHeight: 1.5, color: "rgba(232,231,227,0.8)" }}>görünür · 18,1 sn · merkez bölgesinde, sağa gidiyor · güven 0,77 · dikkat yüksek</p>
             </div>
