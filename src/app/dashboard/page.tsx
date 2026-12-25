@@ -111,7 +111,7 @@ export default function DashboardPage() {
 
         <Link href="/dashboard/tool-3" className="card" data-mass="34,190" style={card}>
           <div aria-hidden="true" style={preview}>
-            <div style={{ padding: "14px 18px", borderRadius: "4px", background: "#ffffff", color: "#e8e7e3", border: "1px solid rgba(20,20,22,0.8)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.5)" }}>
+            <div style={{ padding: "14px 18px", borderRadius: "4px", background: "#ffffff",  border: "1px solid rgba(20,20,22,0.8)", boxShadow: "0 16px 40px -24px rgba(20,20,22,0.5)" }}>
               <p style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: "0.04em", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
                 Tespit #1
               </p>
